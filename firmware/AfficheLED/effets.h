@@ -105,10 +105,10 @@ float remplissage(uint8_t z, const Ctx& c) {
 
 // ---------------------------------------------------------------- LISTE DES ANIMATIONS
 // L'ordre est celui de la page web. La première est jouée au démarrage (modifiable dans la page des réglages).
-// Mode par défaut : DONER, texte KEBAB et contour de la broche allumés, vague sur Kebab 1 → 4
+// Mode par défaut : DONER, texte KEBAB, contour de la broche et décos allumés, vague sur Kebab 1 → 4
 // (un tour en 1,6 s), plaques rouges en on / off (0,6 s allumées, 0,6 s éteintes). Le reste est éteint.
 float modeEnseigne(uint8_t z, const Ctx& c) {
-  if (z == Z_TXT_DONER || z == Z_TXT_KEBAB || z == Z_BROCHE) return 1.0f;
+  if (z == Z_TXT_DONER || z == Z_TXT_KEBAB || z == Z_BROCHE || z == Z_DECOS) return 1.0f;
   int8_t k = indexDans(KEBAB, 4, z);
   if (k >= 0) {
     float d = fmodf(phase(c, 1600.0f) - k / 4.0f + 1.0f, 1.0f);
@@ -122,17 +122,15 @@ float modeEnseigne(uint8_t z, const Ctx& c) {
   return 0.0f;
 }
 
-// Mode couleur : chaque couleur de LED s'allume à son tour (1 s, fondus courts), le reste éteint.
-//   bleu = contours 1-3 + cadre ; rouge = DONER, KEBAB, plaques ; orange = broche + contour de la broche ;
-//   vert = décos.
+// Mode couleur : 3 phases d'1 s (fondus courts), le reste éteint :
+//   bleu = contours 1-3 + cadre ; rouge = DONER, KEBAB, plaques ; broche + contour de la broche + décos.
 float modeCouleur(uint8_t z, const Ctx& c) {
   int8_t g = -1;
   if (indexDans(CONTOUR, 3, z) >= 0 || z == Z_CADRE) g = 0;
   else if (z == Z_TXT_DONER || z == Z_TXT_KEBAB || z == Z_PLAQUES) g = 1;
-  else if (indexDans(KEBAB, 4, z) >= 0 || z == Z_BROCHE) g = 2;
-  else if (z == Z_DECOS) g = 3;
+  else if (indexDans(KEBAB, 4, z) >= 0 || z == Z_BROCHE || z == Z_DECOS) g = 2;
   if (g < 0) return 0.0f;
-  float p = phase(c, 4000.0f) * 4 - g;               // 0..1 pendant le tour de cette couleur
+  float p = phase(c, 3000.0f) * 3 - g;               // 0..1 pendant le tour de cette couleur
   if (p < 0 || p >= 1) return 0.0f;
   return min(lisse(p / 0.12f), 1.0f - lisse((p - 0.88f) / 0.12f));
 }
