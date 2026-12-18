@@ -109,6 +109,11 @@ void chargerReglages() {
   prefs.end();
   if (n != sizeof(R) || R.version != REGLAGES_VERSION) reglagesParDefaut();
   if (R.demarrage >= NB_EFFETS) R.demarrage = 0;
+  // v5.11 : Z5 = contour 2, Z6 = contour 1 (noms enregistrés par une version précédente)
+  if (!strcmp(R.nom[4], "Contour 1") && !strcmp(R.nom[5], "Contour 2")) {
+    strlcpy(R.nom[4], "Contour 2", sizeof(R.nom[4]));
+    strlcpy(R.nom[5], "Contour 1", sizeof(R.nom[5]));
+  }
   R.vitesse = constrain(R.vitesse, 1, 100);
   if (R.limiteW > 20) R.limiteW = 20;
 }

@@ -5,26 +5,26 @@
 #pragma once
 #include <Arduino.h>
 
-#define VERSION_PROGRAMME "5.10"
+#define VERSION_PROGRAMME "5.11"
 
 const uint8_t NZ = 14;                                     // Z1 … Z14
 // Z1..Z7 = rangée de borniers du haut, Z8..Z14 = rangée du bas
 const uint8_t ZONE_PINS[NZ] = {16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 32, 33, 4, 14};
 
 // Câblage de l'enseigne (v4.3) : seul le canal Z8 de la carte n'est pas utilisé.
-//   Z1-Z4 kebab ; Z5-Z7 contour ; Z9 KEBAB ; Z10 DONER ; Z11 cadre bleu ; Z12 plaques ;
+//   Z1-Z4 kebab ; Z5 contour 2 ; Z6 contour 1 ; Z7 contour 3 ; Z9 KEBAB ; Z10 DONER ; Z11 cadre bleu ; Z12 plaques ;
 //   Z13 contour de la broche ; Z14 déco rouge + déco verte, en série.
 const bool ZONE_UTILISEE[NZ] = {true, true, true, true, true, true, true, false, true, true, true, true, true, true};
 
 // noms par défaut (modifiables dans la page web)
 const char* const NOMS_DEFAUT[NZ] = {"Kebab 1", "Kebab 2", "Kebab 3", "Kebab 4",
-                                     "Contour 1", "Contour 2", "Contour 3", "(libre)",
+                                     "Contour 2", "Contour 1", "Contour 3", "(libre)",
                                      "Texte KEBAB", "Texte DONER", "Cadre bleu", "Plaques chauff.",
                                      "Contour broche", "Decos"};
 
 // groupes de zones utilisés par les animations (indices : 0 = Z1 … 13 = Z14)
 const uint8_t KEBAB[4]    = {0, 1, 2, 3};        // Z1-Z4 : les 4 parties de la broche du kebab (dans l'ordre de rotation)
-const uint8_t CONTOUR[3]  = {4, 5, 6};           // Z5-Z7 : les 3 circuits bleus du contour, dans l'ordre du tour
+const uint8_t CONTOUR[3]  = {5, 4, 6};           // contour 1 = Z6, contour 2 = Z5, contour 3 = Z7
 const uint8_t Z_TXT_KEBAB = 8;                   // Z9  : texte KEBAB
 const uint8_t Z_TXT_DONER = 9;                   // Z10 : texte DONER
 const uint8_t Z_CADRE     = 10;                  // Z11 : cadre bleu

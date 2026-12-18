@@ -12,8 +12,8 @@ Le canal Z8 de la carte est en panne : il n'est pas utilisé.
 | Z2 | Kebab 2 (partie centrale) | 18 orange | J101 haut, droite |
 | Z3 | Kebab 3 (partie centrale) | 18 orange | J103 haut, gauche |
 | Z4 | Kebab 4 (partie extérieure) | 15 orange | J103 haut, droite |
-| Z5 | Contour bleu, circuit 1 | ≈ 15 bleues | J105 haut, gauche |
-| Z6 | Contour bleu, circuit 2 | ≈ 15 bleues | J105 haut, droite |
+| Z5 | Contour bleu, circuit 2 | ≈ 15 bleues | J105 haut, gauche |
+| Z6 | Contour bleu, circuit 1 | ≈ 15 bleues | J105 haut, droite |
 | Z7 | Contour bleu, circuit 3 | ≈ 16 bleues | J107 haut, gauche |
 | Z8 | **non utilisée** | — | J108 bas, gauche |
 | Z9 | Texte KEBAB | ≈ 70 rouges | J108 bas, droite |

@@ -86,16 +86,15 @@ float scintillement(uint8_t z, const Ctx& c) {
 }
 
 // Alternance en 4 états (0,6 s chacun à vitesse normale) ; contour de la broche et décos toujours allumés :
-//   1 = contour 1 + Kebab 1 et 3 + plaques ; 2 = contour 2 à la place du contour 1, reste inchangé ;
-//   3 = contour 3 + Kebab 2 et 4 + cadre bleu ; 4 = contour 2 à la place du contour 3, reste inchangé.
-//   DONER et KEBAB restent éteints.
+//   1 = contour 1 + Kebab 1 et 3 + plaques + DONER ; 2 = contour 2 à la place du contour 1, reste inchangé ;
+//   3 = contour 3 + Kebab 2 et 4 + cadre bleu + KEBAB ; 4 = contour 2 à la place du contour 3, reste inchangé.
 float alternance(uint8_t z, const Ctx& c) {
   if (z == Z_BROCHE || z == Z_DECOS) return 1.0f;
   uint8_t e = (uint8_t)(phase(c, 2400.0f) * 4) & 3;          // état 0..3
   int8_t k = indexDans(CONTOUR, 3, z);
   if (k >= 0) { static const int8_t C[4] = {0, 1, 2, 1}; return C[e] == k ? 1.0f : 0.0f; }
-  bool groupeA = z == KEBAB[0] || z == KEBAB[2] || z == Z_PLAQUES;   // états 1 et 2
-  bool groupeB = z == KEBAB[1] || z == KEBAB[3] || z == Z_CADRE;     // états 3 et 4
+  bool groupeA = z == KEBAB[0] || z == KEBAB[2] || z == Z_PLAQUES || z == Z_TXT_DONER;   // états 1 et 2
+  bool groupeB = z == KEBAB[1] || z == KEBAB[3] || z == Z_CADRE || z == Z_TXT_KEBAB;     // états 3 et 4
   return (e < 2 ? groupeA : groupeB) ? 1.0f : 0.0f;
 }
 
