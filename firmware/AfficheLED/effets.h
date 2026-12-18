@@ -122,9 +122,25 @@ float modeEnseigne(uint8_t z, const Ctx& c) {
   return 0.0f;
 }
 
+// Mode couleur : chaque couleur de LED s'allume à son tour (1 s, fondus courts), le reste éteint.
+//   bleu = contours 1-3 + cadre ; rouge = DONER, KEBAB, plaques ; orange = broche + contour de la broche ;
+//   vert = décos.
+float modeCouleur(uint8_t z, const Ctx& c) {
+  int8_t g = -1;
+  if (indexDans(CONTOUR, 3, z) >= 0 || z == Z_CADRE) g = 0;
+  else if (z == Z_TXT_DONER || z == Z_TXT_KEBAB || z == Z_PLAQUES) g = 1;
+  else if (indexDans(KEBAB, 4, z) >= 0 || z == Z_BROCHE) g = 2;
+  else if (z == Z_DECOS) g = 3;
+  if (g < 0) return 0.0f;
+  float p = phase(c, 4000.0f) * 4 - g;               // 0..1 pendant le tour de cette couleur
+  if (p < 0 || p >= 1) return 0.0f;
+  return min(lisse(p / 0.12f), 1.0f - lisse((p - 0.88f) / 0.12f));
+}
+
 const Effet EFFETS[] = {
   {"Mode enseigne (par défaut)", modeEnseigne, nullptr,          true},    // lancé au démarrage
   {"Toutes les animations en boucle", enchainement, nullptr,        true},
+  {"Mode couleur",        modeCouleur,        nullptr,               true},
   {SCENES[0].nom,         scene<0>,           nullptr,               true},
   {SCENES[1].nom,         scene<1>,           nullptr,               true},
   {SCENES[2].nom,         scene<2>,           nullptr,               true},

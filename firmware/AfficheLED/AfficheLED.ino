@@ -117,6 +117,10 @@ void chargerReglages() {
   }
   R.vitesse = constrain(R.vitesse, 1, 100);
   if (R.limiteW > 20) R.limiteW = 20;
+  // v5.17 : la liste des effets a changé ; au démarrage, on lance le mode enseigne (n° 0)
+  prefs.begin("affiche", false);
+  if (prefs.getUChar("liste", 0) != 17) { R.demarrage = 0; prefs.putUChar("liste", 17); prefs.putBytes("r", &R, sizeof(R)); }
+  prefs.end();
 }
 void sauverReglages() {
   prefs.begin("affiche", false);
