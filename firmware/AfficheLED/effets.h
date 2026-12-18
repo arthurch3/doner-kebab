@@ -105,8 +105,26 @@ float remplissage(uint8_t z, const Ctx& c) {
 
 // ---------------------------------------------------------------- LISTE DES ANIMATIONS
 // L'ordre est celui de la page web. La première est jouée au démarrage (modifiable dans la page des réglages).
+// Mode par défaut : DONER, texte KEBAB et contour de la broche allumés, vague sur Kebab 1 → 4
+// (un tour en 1,6 s), plaques rouges en on / off (0,6 s allumées, 0,6 s éteintes). Le reste est éteint.
+float modeEnseigne(uint8_t z, const Ctx& c) {
+  if (z == Z_TXT_DONER || z == Z_TXT_KEBAB || z == Z_BROCHE) return 1.0f;
+  int8_t k = indexDans(KEBAB, 4, z);
+  if (k >= 0) {
+    float d = fmodf(phase(c, 1600.0f) - k / 4.0f + 1.0f, 1.0f);
+    if (d > 0.5f) d = 1.0f - d;
+    return lisse(1.0f - d / 0.375f);
+  }
+  if (z == Z_PLAQUES) {
+    float p = phase(c, 1200.0f);                      // 0..0,5 allumées, 0,5..1 éteintes, fondus courts
+    return p < 0.5f ? lisse(p / 0.07f) : 1.0f - lisse((p - 0.5f) / 0.07f);
+  }
+  return 0.0f;
+}
+
 const Effet EFFETS[] = {
-  {"Toutes les animations en boucle", enchainement, nullptr,        true},    // lancée au démarrage
+  {"Mode enseigne (par défaut)", modeEnseigne, nullptr,          true},    // lancé au démarrage
+  {"Toutes les animations en boucle", enchainement, nullptr,        true},
   {SCENES[0].nom,         scene<0>,           nullptr,               true},
   {SCENES[1].nom,         scene<1>,           nullptr,               true},
   {SCENES[2].nom,         scene<2>,           nullptr,               true},
