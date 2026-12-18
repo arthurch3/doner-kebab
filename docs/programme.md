@@ -1,4 +1,4 @@
-# Programme de l'ESP32 (v5)
+# Programme de l'ESP32 (v5.4)
 
 ## Ce que fait le programme
 
@@ -7,7 +7,7 @@
   - un gros bouton marche/arrêt ;
   - la luminosité générale ;
   - les **animations** : les 3 scènes de l'enseigne, l'animation d'origine, et toutes les animations en boucle ;
-  - les **effets** : allumage progressif, chenillard, vague, scintillement…, avec leur vitesse et leur réglage.
+  - les **effets** : fixe, chenillard, vague, scintillement, alternance, remplissage, avec leur vitesse et leur réglage.
 - **Page des réglages**, à **http://affiche-led.local/reglages** (utilisateur `admin`, mot de passe `OTA_PASS`), avec :
   - la **pondération de chaque zone** : maximum et minimum, pour égaliser les luminosités ;
   - un bouton « Tester » qui allume une zone seule pendant 20 s, et un bouton « Comparer » qui allume tout ;
@@ -26,13 +26,14 @@ animation (0 → 1)  →  pondération de la zone (min … max)  →  × luminos
 
 ## Les animations
 
-| Animation | Déroulement |
+| Animation | Déroulement (un cycle) |
 |---|---|
-| **Toutes en boucle** | animation 1 (2 cycles) → 2 (20 s) → 3 (15 s) → d'origine (15 s), avec un fondu enchaîné entre chacune |
-| **1 : accélération** | Contour bleu allumé et broche qui tourne de plus en plus vite (8 s). Puis fondus rapides successifs : plaques, cadre, DONER, KEBAB, contour. Tout reste allumé 2,5 s, puis tout s'éteint doucement. |
-| **2 : DONER / KEBAB** | DONER et KEBAB s'allument en alternance, avec fondus. La broche tourne lentement, le reste est allumé. |
-| **3 : contour scintillant** | Les 3 circuits du contour clignotent à tour de rôle, la broche tourne et tout le reste est allumé. |
-| **D'origine** | Kebab à tour de rôle et contour en chenillard, comme l'électronique d'origine. |
+| **Toutes en boucle** | animations intégrées 1 → 4, puis les animations personnalisées (dont la 5), chacune jouée une fois, avec un fondu enchaîné entre chacune |
+| **1 : broche + allumages** (≈ 13 s) | La broche tourne de plus en plus vite avec le contour de la broche et les décos (8 s), puis la broche s'éteint. Allumages rapides successifs : plaques, cadre bleu, contour, DONER + KEBAB. Tout reste allumé 2,5 s, puis s'éteint doucement. |
+| **2 : DONER / KEBAB** (12 s) | DONER et KEBAB en alternance (3 s chacun, deux fois), avec fondus. La broche tourne lentement (1 tour en 6 s), le reste est allumé. |
+| **3 : d'origine** (12 s) | Broche du kebab à tour de rôle, contour qui scintille (circuits 1, 2, 3 en alternance), tout le reste allumé. |
+| **4 : cadre / plaques** (12 s) | Cadre bleu et plaques chauffantes clignotent en alternance. La broche tourne ; DONER, KEBAB, contour, contour de la broche et décos sont allumés. |
+| **5 : allumages en cascade** (≈ 8,7 s) | Animation personnalisée fournie en exemple, modifiable dans la page des réglages : contour de la broche + décos, puis DONER, cadre bleu, plaques, Kebab 1 → 4 ; plaques et broche éteintes, puis cadre ; KEBAB ; plaques + cadre ; broche entière ; tout reste allumé puis s'éteint. |
 
 Quelques définitions :
 - **Broche qui tourne** : fondus rapides sur les parties Kebab 1 → 4, qui se chevauchent.
@@ -87,3 +88,12 @@ Le mode d'emploi est en haut de `effets.h`. Une animation est une fonction qui r
 | `/api/set?z4o=0` | désactive la zone Z5 |
 | `/api/set?solo=4` | allume Z5 seule pendant 20 s |
 | `/api/set?vitesse=75` | vitesse ×2 (50 = vitesse normale) |
+
+## Animations personnalisées (page des réglages)
+
+- Chaque animation est une suite d'**actions** : zones choisies (boutons, raccourcis Broche / Contours / Tout), **Allumer** à un niveau (%) ou **Éteindre**, **fondu** en secondes (0 = immédiat), **attente** avant l'action suivante (0 = en même temps).
+- La séquence recommence à chaque **cycle**, tout éteint au départ. Cycle vide = durée de la séquence.
+- **En boucle** : temps de jeu dans le mode « Toutes les animations en boucle » (vide = un cycle, 0 = exclue).
+- Jusqu'à 8 animations de 40 actions. Elles sont gardées dans l'ESP32 et ne sont pas effacées par les mises à jour du programme.
+- La carte « Mode boucle » règle aussi la durée (ou l'exclusion) des animations intégrées 1 à 4.
+- Enregistrer demande l'identifiant **admin** et le mot de passe de mise à jour.

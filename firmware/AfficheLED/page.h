@@ -15,7 +15,7 @@ h2{font-size:15px;color:var(--m);font-weight:600;margin:0 0 10px}
 .l{display:flex;align-items:center;gap:10px;margin:8px 0}.l>span{min-width:110px;color:var(--m)}
 input[type=range]{flex:1;accent-color:var(--a);height:30px;min-width:0}
 select{max-width:100%;min-width:0;flex:1}
-button,select,input[type=time],input[type=text]{background:var(--l);color:var(--t);border:0;border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
+button,select,input[type=time],input[type=text],input[type=number]{background:var(--l);color:var(--t);border:0;border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
 button{cursor:pointer}button:active{filter:brightness(1.3)}.on{background:var(--a)!important;color:#1d1400;font-weight:600}
 .v{min-width:46px;text-align:right;color:var(--m);font-style:normal;font-variant-numeric:tabular-nums}
 small,a{color:var(--m)}footer{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--m);margin:6px 2px 30px}
@@ -51,18 +51,18 @@ function majPw(){$('pw').textContent=S.power?'ALLUMÉE':'ÉTEINTE';$('pw').class
 function maj(d){S=d;$('dot').className='dot ok';majPw();
  const libre=id=>document.activeElement!==$(id)&&Date.now()-occupe>800;
  if(libre('master')){$('master').value=d.master;$('mv').textContent=Math.round(d.master/2.55)+' %'}
- E.forEach((e,i)=>$('e'+i).className=i==d.effet?'on':'');
+ E.forEach(e=>$('e'+e.id).className=e.id==d.effet?'on':'');
  if(libre('vitesse')){$('vitesse').value=d.vitesse;$('vv').textContent=vit(d.vitesse)}
- const r=E[d.effet]&&E[d.effet].r;$('pl').style.display=r?'':'none';if(r)$('pn').textContent=r;
+ const ef=E.find(e=>e.id==d.effet),r=ef&&ef.r;$('pl').style.display=r?'':'none';if(r)$('pn').textContent=r;
  if(libre('param')){$('param').value=d.param;$('pv').textContent=Math.round(d.param/2.55)+' %'}
  const A=$('ap');if(!A.children.length)A.innerHTML=d.zones.map((z,i)=>z.u?`<span><i id="qi${i}"></i><em id="qn${i}" style="font-style:normal"></em></span>`:'').join('');
  d.zones.forEach((z,i)=>{if(!z.u)return;$('qn'+i).textContent=z.n;$('qi'+i).style.opacity=.12+.88*z.l/100});
  $('info').textContent='v'+d.ver+' · '+d.ip+' · chaleur '+d.ch+' W'+(d.red<100?' (limitée à '+d.red+' %)':'');}
 function lire(){fetch('/api/etat').then(r=>r.json()).then(maj).catch(()=>{$('dot').className='dot'})}
 fetch('/api/effets').then(r=>r.json()).then(e=>{E=e;
- const b=(x,i)=>`<button id="e${i}" onclick="s('effet',${i})"></button>`;
- $('an').innerHTML=E.map((x,i)=>x.a?b(x,i):'').join('');$('fx').innerHTML=E.map((x,i)=>x.a?'':b(x,i)).join('');
- E.forEach((x,i)=>$('e'+i).textContent=x.n);lire();setInterval(lire,800)});
+ const b=x=>`<button id="e${x.id}" onclick="s('effet',${x.id})"></button>`;
+ $('an').innerHTML=E.map(x=>x.a?b(x):'').join('');$('fx').innerHTML=E.map(x=>x.a?'':b(x)).join('');
+ E.forEach(x=>$('e'+x.id).textContent=x.n);lire();setInterval(lire,800)});
 </script></body></html>)HTML";
 
 const char PAGE_REGLAGES[] PROGMEM = R"HTML(<!DOCTYPE html><html lang="fr"><head>
@@ -72,6 +72,13 @@ const char PAGE_REGLAGES[] PROGMEM = R"HTML(<!DOCTYPE html><html lang="fr"><head
 .zt{display:flex;align-items:center;gap:8px}.zt b{min-width:42px}.zt input{flex:1;min-width:0}
 .z .l>span{min-width:70px}.bar{height:5px;border-radius:3px;background:var(--l);overflow:hidden}.bar i{display:block;height:100%;background:var(--a);width:0}
 progress{width:100%;height:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.bl{display:flex;align-items:center;gap:8px;border-top:1px solid var(--l);padding:8px 0}
+.bl:first-child{border:0}.bl>span{flex:1;min-width:0}.bl input{width:90px}
+.act{background:var(--f);border-radius:12px;padding:10px;margin:8px 0}.ah{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ah b{min-width:26px;color:var(--m)}.ah select{flex:0 1 auto}.ah input{width:76px}.ah .sp{flex:1}
+.ah button,.chips button{min-height:36px;padding:6px 10px;font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.chips .g{background:#3a3150}.pi{flex-wrap:wrap}.pi>span{flex-basis:100%}.l input[type=number]{width:110px;flex:none}
+.ah select,.ah input,.tm input{min-height:38px;padding:6px 8px}.ah input{width:62px}.ah button{padding:6px 9px}.tm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--m);font-size:14px}.tm input{width:70px}
 </style></head><body><main>
 <header><span class="dot" id="dot"></span><h1>Réglages</h1><a href="/">← Commande</a></header>
 <div class="c"><h2>Pondération des zones</h2>
@@ -79,6 +86,21 @@ progress{width:100%;height:16px}
 « Tester » allume la zone seule pendant 20 s ; « Comparer » allume tout en fixe.</small>
 <p style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="fixe()">Comparer : tout allumé</button><button onclick="s('solo',-1)">Arrêter le test</button></p>
 <div id="zones"></div></div>
+<div class="c"><h2>Animations personnalisées</h2>
+<small>Une animation = une suite d'actions jouées dans l'ordre : allumer ou éteindre une ou plusieurs zones, avec une durée de fondu (0 = immédiat), puis un temps d'attente avant l'action suivante (0 = en même temps que la suivante). La séquence recommence à chaque cycle, tout éteint au départ.</small>
+<div id="pl"></div><p class="row"><button onclick="edit(-1)">+ Nouvelle animation</button></p>
+<div id="ed" hidden><h2 id="et"></h2>
+<div class="l"><span>Nom</span><input type="text" id="en" maxlength="27" style="flex:1;min-width:0"></div>
+<div id="ea"></div><p class="row"><button onclick="ajout()">+ Ajouter une action</button></p>
+<small id="dd"></small>
+<div class="l"><span>Cycle (s)</span><input type="number" id="ec" min="0" step="0.1" placeholder="auto" oninput="duree()"></div>
+<div class="l"><span>En boucle (s)</span><input type="number" id="eb" min="0" step="0.5" placeholder="1 cycle"></div>
+<small>Cycle vide = durée de la séquence. Mode boucle vide = un cycle, 0 = pas dans la boucle.</small>
+<p class="row"><button class="on" onclick="sauve(1)">Enregistrer et lancer</button><button onclick="sauve(0)">Enregistrer</button><button onclick="$('ed').hidden=true">Fermer</button></p>
+<p id="em"></p></div></div>
+<div class="c"><h2>Mode boucle : durée des animations intégrées</h2>
+<small>Temps de jeu de chaque animation avant de passer à la suivante, en secondes. Vide = un cycle complet ; 0 = pas dans la boucle. Les animations personnalisées passent après, avec la durée choisie dans leur éditeur.</small>
+<div id="bl"></div></div>
 <div class="c"><h2>Fonctionnement</h2>
 <div class="l"><span>Au démarrage</span><select id="dem" onchange="s('demarrage',this.value)"></select></div>
 <div class="l"><span>Limite chaleur</span><input type="range" min="0" max="20" id="lim" oninput="s('lim',this.value)"><i class="v" id="lv"></i></div>
@@ -99,7 +121,7 @@ const pc=v=>Math.round(v/2.55)+' %';
 function s(k,v){occupe=Date.now();if(k=='prog')S.prog=+v;
  clearTimeout(T[k]);T[k]=setTimeout(()=>fetch('/api/set?'+k+'='+encodeURIComponent(v)).then(r=>r.json()).then(maj).catch(()=>{}),60);
  if(k=='lim')$('lv').textContent=+v?v+' W':'aucune';}
-function fixe(){const i=E.findIndex(e=>e.n=='Fixe');if(i>=0)s('effet',i)}
+function fixe(){const e=E.find(e=>e.n=='Fixe');if(e)s('effet',e.id)}
 function maj(d){S=d;$('dot').className='dot ok';
  const act=document.activeElement,libre=id=>act!==$(id)&&Date.now()-occupe>800;
  const Z=$('zones');if(!Z.children.length)Z.innerHTML=d.zones.map((z,i)=>z.u?`<div class="z"><div class="zt"><b>Z${i+1}</b>
@@ -123,5 +145,46 @@ function envoi(){const f=$('f').files[0];if(!f){$('m').textContent='Choisissez d
  x.onload=()=>{$('m').textContent=x.status==200?'Terminé : redémarrage… la page revient dans 15 s.':'Échec : '+x.responseText;if(x.status==200)setTimeout(()=>location.reload(),15000)};
  x.onerror=()=>$('m').textContent='Échec de l\'envoi';x.open('POST','/update');x.send(fd);$('m').textContent='Envoi…'}
 function lire(){fetch('/api/etat').then(r=>r.json()).then(maj).catch(()=>{$('dot').className='dot'})}
-fetch('/api/effets').then(r=>r.json()).then(e=>{E=e;E.forEach((x,i)=>$('dem').add(new Option(x.n,i)));lire();setInterval(lire,1000)});
+// ---- animations personnalisées et mode boucle
+let A=[],ES=-1;
+const sec=ms=>String(Math.round(ms/10)/100).replace('.',',');
+const lsec=v=>Math.round(parseFloat(String(v).replace(',','.'))*1000)||0;
+const enc=v=>v===''?1:(lsec(v)<=0?0:Math.max(500,lsec(v)));
+const dec=b=>b==1?'':(b==0?'0':sec(b).replace(',','.'));
+function post(u,o){return fetch(u,{method:'POST',body:new URLSearchParams(o)}).then(r=>{
+ if(r.status==401)throw 'Identifiez-vous : rechargez la page.';if(!r.ok)return r.text().then(t=>{throw t});return r.json()})}
+function chargeE(){return fetch('/api/effets').then(r=>r.json()).then(e=>{E=e;const D=$('dem');D.innerHTML='';
+ E.forEach(x=>D.add(new Option(x.n,x.id)));if(S.demarrage!=null)D.value=S.demarrage;
+ $('bl').innerHTML=E.filter(x=>x.a&&!x.p&&x.id).map(x=>`<div class="bl"><span>${esc(x.n)}</span>
+  <input type="number" min="0" step="0.5" value="${dec(x.b)}" placeholder="${sec(x.c)}" onchange="boucle(${x.id},this)"><small>s</small></div>`).join('');
+ const P=E.filter(x=>x.p);$('pl').innerHTML=P.length?P.map(x=>`<div class="bl pi"><span>${esc(x.n)}<br><small>cycle ${sec(x.c)} s · boucle : ${x.b==0?'non':x.b==1?'1 cycle':sec(x.b)+' s'}</small></span>
+  <button onclick="s('effet',${x.id})">▶</button><button onclick="edit(${x.s},0)">Modifier</button><button onclick="edit(${x.s},1)">Copier</button><button onclick="suppr(${x.s},'${esc(x.n).replace(/'/g,'')}')">✕</button></div>`).join(''):'<small>Aucune pour l\'instant.</small>';})}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function boucle(id,el){post('/api/boucle',{id,b:enc(el.value)}).then(chargeE).catch(e=>alert(e))}
+function suppr(k,n){if(confirm('Supprimer « '+n+' » ?'))post('/api/perso',{s:k,del:1}).then(()=>{$('ed').hidden=true;chargeE()}).catch(e=>alert(e))}
+function edit(k,copie){$('em').textContent='';
+ const ouvre=(d)=>{ES=copie?-1:k;A=d.a.map(a=>({z:a[0],v:a[1],f:a[2],w:a[3]}));$('en').value=d.n+(copie?' (copie)':'');
+  $('ec').value=d.c?sec(d.c).replace(',','.'):'';$('eb').value=dec(d.b);$('et').textContent=ES<0?'Nouvelle animation':'Modifier l\'animation';
+  rendu();$('ed').hidden=false;$('ed').scrollIntoView({behavior:'smooth'})};
+ if(k<0)ouvre({n:'',c:0,b:1,a:[[0,100,500,1000]]});
+ else fetch('/api/perso?s='+k).then(r=>r.json()).then(ouvre)}
+const UT=()=>S.zones.map((z,i)=>z.u?i:-1).filter(i=>i>=0);
+const GR=[['Broche',15],['Contours',112],['Tout',-1]];
+function rendu(){$('ea').innerHTML=A.map((a,i)=>`<div class="act"><div class="ah"><b>${i+1}</b>
+ <select onchange="A[${i}].v=this.value=='1'?100:0;rendu()"><option value="1"${a.v?' selected':''}>Allumer</option><option value="0"${a.v?'':' selected'}>Éteindre</option></select>
+ ${a.v?`<input type="number" min="1" max="100" value="${a.v}" onchange="A[${i}].v=Math.min(100,Math.max(1,+this.value||100))"><small>%</small>`:''}<span class="sp"></span>
+ <button onclick="bouge(${i},-1)">↑</button><button onclick="bouge(${i},1)">↓</button><button onclick="A.splice(${i}+1,0,{...A[${i}]});rendu()">⧉</button><button onclick="A.splice(${i},1);rendu()">✕</button></div>
+ <div class="chips">${UT().map(z=>`<button class="${a.z>>z&1?'on':''}" onclick="A[${i}].z^=${1<<z};rendu()">${esc(S.zones[z].n)}</button>`).join('')}
+ ${GR.map(g=>`<button class="g" onclick="groupe(${i},${g[1]})">${g[0]}</button>`).join('')}</div>
+ <div class="tm">Fondu <input type="number" min="0" step="0.05" value="${sec(a.f).replace(',','.')}" onchange="A[${i}].f=Math.min(65000,lsec(this.value));duree()"> s · attente <input type="number" min="0" step="0.05" value="${sec(a.w).replace(',','.')}" onchange="A[${i}].w=Math.min(65000,lsec(this.value));duree()"> s</div></div>`).join('');duree()}
+function groupe(i,m){if(m<0)m=UT().reduce((x,z)=>x|1<<z,0);A[i].z=(A[i].z&m)==m?A[i].z&~m:A[i].z|m;rendu()}
+function bouge(i,d){const j=i+d;if(j<0||j>=A.length)return;[A[i],A[j]]=[A[j],A[i]];rendu()}
+function ajout(){const p=A[A.length-1];A.push({z:0,v:100,f:p?p.f:250,w:p?p.w:300});rendu()}
+function duree(){let t=0,f=0;A.forEach(a=>{f=Math.max(f,t+a.f);t+=a.w});const d=Math.max(t,f),c=lsec($('ec').value);
+ $('dd').textContent='Durée de la séquence : '+sec(d)+' s · '+A.length+'/40 actions'+(c&&c<d?' — attention : le cycle coupe la fin de la séquence':'')}
+function sauve(lancer){if(A.length>40){$('em').textContent='40 actions au maximum';return}
+ const o={s:ES,n:$('en').value,c:lsec($('ec').value),b:enc($('eb').value),a:A.map(a=>[a.z,a.v,a.f,a.w].join(',')).join(';')};
+ if(lancer)o.lancer=1;$('em').textContent='Enregistrement…';
+ post('/api/perso',o).then(r=>{ES=r.s;$('em').textContent='Enregistrée'+(lancer?' et lancée sur l\'enseigne.':'.');$('et').textContent='Modifier l\'animation';chargeE()}).catch(e=>$('em').textContent=e)}
+fetch('/api/etat').then(r=>r.json()).then(d=>{maj(d);return chargeE()}).then(()=>setInterval(lire,1000));
 </script></body></html>)HTML";

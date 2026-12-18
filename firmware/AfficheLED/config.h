@@ -5,7 +5,7 @@
 #pragma once
 #include <Arduino.h>
 
-#define VERSION_PROGRAMME "5.0"
+#define VERSION_PROGRAMME "5.4"
 
 const uint8_t NZ = 14;                                     // Z1 … Z14
 // Z1..Z7 = rangée de borniers du haut, Z8..Z14 = rangée du bas
@@ -33,6 +33,10 @@ const uint8_t Z_BROCHE    = 12;                  // Z13 : contour de la broche (
 const uint8_t Z_DECOS     = 13;                  // Z14 : déco rouge + déco verte
 
 // chaleur dégagée sur la carte par chaque zone à 100 % sous 230 V (simulation SPICE avec ce câblage)
+// Pondération par défaut : luminosité maximale de chaque zone, en % (réglable ensuite dans la page Réglages).
+//                              K1   K2   K3   K4   C1  C2  C3  libre KB  DO   CA  PL   BR   DE
+const uint8_t MAX_DEFAUT_PCT[] = {100, 100, 100, 100, 80, 80, 80, 100,  90, 100, 80, 100, 100, 60};
+
 const float CHALEUR_W[NZ] = {1.61f, 1.64f, 1.64f, 1.61f, 1.55f, 1.55f, 1.52f,
                              0.0f, 0.82f, 0.74f, 0.44f, 1.04f, 1.04f, 1.30f};
 const uint8_t LIMITE_DEFAUT_W = 11;          // limite de chaleur par défaut (W) ; 0 = aucune

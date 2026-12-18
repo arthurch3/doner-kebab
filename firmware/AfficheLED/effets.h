@@ -20,8 +20,11 @@
 //        }
 //
 //   2. l'ajouter dans la liste EFFETS[] en bas de ce fichier :
-//        {"Mon effet", monEffet, "Nom du réglage", false},  // nullptr s'il n'a pas de réglage ;
-//                                                            // true = rangé dans « Animations »
+//        {"Mon effet", monEffet, "Nom du réglage", false, 0},  // nullptr s'il n'a pas de réglage ;
+//                                                   // true = rangé dans « Animations » (+ durée du cycle en ms)
+//
+//  Plus simple : les animations faites d'allumages et d'extinctions se créent directement
+//  dans la page des réglages (« Animations personnalisées »), sans reprogrammer.
 //
 //  Puis téléverser (par le Wi-Fi) : l'animation apparaît dans la page web.
 // ============================================================================
@@ -37,7 +40,8 @@ struct Ctx {
   uint8_t  rang;   // rang de cette zone parmi les zones allumées
 };
 typedef float (*FonctionEffet)(uint8_t z, const Ctx& c);
-struct Effet { const char* nom; FonctionEffet f; const char* reglage; bool animation; };
+struct Effet { const char* nom; FonctionEffet f; const char* reglage; bool animation; float cycle; };
+// cycle = durée d'un cycle complet en ms (animations) : c'est la durée jouée une fois en mode boucle.
 // animation = true : scène complète de l'enseigne (section « Animations » de la page) ;
 //             false : effet général appliqué à toutes les zones (section « Effets »)
 
@@ -69,34 +73,40 @@ float brocheTourne(uint8_t z, float tours) {
 // ---------------------------------------------------------------- ANIMATIONS (scènes)
 // Durées en millisecondes à vitesse normale ; modifiez-les ici pour ajuster les scènes.
 
-// Animation 1 : contour allumé + broche qui tourne de plus en plus vite,
-// puis fondus rapides successifs : plaques, cadre, DONER, KEBAB, contour ; tout allumé ; extinction ; on recommence.
-const float A1_ACCEL = 8000, A1_TOUR_LENT = 1600, A1_TOUR_RAPIDE = 180;   // accélération : 1 tour en 1,6 s → 0,18 s
-const float A1_FONDU = 450, A1_TENUE = 2500, A1_EXTINCTION = 800;
+// Chaque animation a un cycle complet (durée en ms à vitesse normale) : c'est ce qui est joué une fois
+// dans le mode « Toutes les animations en boucle ». Modifiez ces constantes pour ajuster les scènes.
+
+// Animation 1 : broche qui tourne de plus en plus vite avec le contour de la broche (+ décos),
+// puis extinction de la broche, puis allumages rapides : plaques, cadre bleu, contour, DONER + KEBAB ;
+// tout reste allumé un moment, puis extinction douce.
+const float A1_ACCEL = 8000, A1_TOUR_LENT = 1600, A1_TOUR_RAPIDE = 180;   // 1 tour en 1,6 s → 0,18 s
+const float A1_EXT_BROCHE = 800, A1_FONDU = 250, A1_TENUE = 2500, A1_EXTINCTION = 800;
+const float A1_CYCLE = A1_ACCEL + A1_EXT_BROCHE + 4 * A1_FONDU + A1_TENUE + A1_EXTINCTION;
 float animation1(uint8_t z, const Ctx& c) {
-  const float tB = A1_ACCEL, tC = tB + 5 * A1_FONDU, tD = tC + A1_TENUE, total = tD + A1_EXTINCTION;
-  float t = fmodf(c.t * c.v, total);
-  // position de la broche : période qui diminue de façon exponentielle, puis vitesse maximale
+  const float tB = A1_ACCEL, tC = tB + A1_EXT_BROCHE, tD = tC + 4 * A1_FONDU + A1_TENUE;
+  float t = fmodf(c.t * c.v, A1_CYCLE);
   float r = A1_TOUR_LENT / A1_TOUR_RAPIDE, lr = logf(r);
   float tours = (t < tB) ? (A1_ACCEL / (A1_TOUR_LENT * lr)) * (powf(r, t / A1_ACCEL) - 1)
                          : (A1_ACCEL / (A1_TOUR_LENT * lr)) * (r - 1) + (t - tB) / A1_TOUR_RAPIDE;
-  float b = brocheTourne(z, tours);
   float sortie = (t < tD) ? 1.0f : 1.0f - fondu(t, tD, A1_EXTINCTION);
-  if (b >= 0) return b * sortie;
-  if (estBrocheDecos(z)) return sortie;
-  if (t < tB) return indexDans(CONTOUR, 3, z) >= 0 ? 1.0f : 0.0f;      // phase 1 : contour seul + broche
-  const uint8_t ordre[5] = {Z_PLAQUES, Z_CADRE, Z_TXT_DONER, Z_TXT_KEBAB, 255};  // 255 = le contour
-  for (uint8_t i = 0; i < 5; i++) {
-    bool membre = (ordre[i] == 255) ? indexDans(CONTOUR, 3, z) >= 0 : z == ordre[i];
-    if (membre) return fondu(t, tB + i * A1_FONDU, A1_FONDU) * sortie;
-  }
-  return 0.0f;
+  float b = brocheTourne(z, tours);
+  if (b >= 0) return (t < tB) ? b : b * (1.0f - fondu(t, tB, A1_EXT_BROCHE));   // la broche s'éteint
+  if (estBrocheDecos(z)) return fondu(t, 0, 400) * sortie;                       // contour de la broche + décos
+  if (t < tC) return 0.0f;                                                       // rien d'autre au début
+  int8_t etape = -1;
+  if (z == Z_PLAQUES) etape = 0;
+  else if (z == Z_CADRE) etape = 1;
+  else if (indexDans(CONTOUR, 3, z) >= 0) etape = 2;
+  else if (z == Z_TXT_DONER || z == Z_TXT_KEBAB) etape = 3;
+  if (etape < 0) return 0.0f;
+  return fondu(t, tC + etape * A1_FONDU, A1_FONDU) * sortie;
 }
 
 // Animation 2 : DONER et KEBAB s'allument en alternance + broche qui tourne lentement ; le reste allumé.
-const float A2_ALTERNANCE = 2500, A2_FONDU = 500, A2_TOUR = 3000;
+const float A2_ALTERNANCE = 3000, A2_FONDU = 500, A2_TOUR = 6000;
+const float A2_CYCLE = 4 * A2_ALTERNANCE;                 // DONER, KEBAB, DONER, KEBAB
 float animation2(uint8_t z, const Ctx& c) {
-  float t = c.t * c.v;
+  float t = fmodf(c.t * c.v, A2_CYCLE);
   float b = brocheTourne(z, t / A2_TOUR);
   if (b >= 0) return b;
   float p = fmodf(t, 2 * A2_ALTERNANCE);
@@ -106,88 +116,40 @@ float animation2(uint8_t z, const Ctx& c) {
   return 1.0f;
 }
 
-// Animation 3 : contour qui scintille (circuits 1, 2, 3 en alternance rapide) + broche qui tourne + tout allumé.
-const float A3_PAS_CONTOUR = 110, A3_TOUR = 1200;
+// Animation 3 (= animation d'origine de l'enseigne) : broche du kebab à tour de rôle,
+// contour qui scintille (circuits 1, 2, 3 en alternance), tout le reste allumé.
+const float A3_PERIODE = 2400;
+const float A3_CYCLE = 5 * A3_PERIODE;
 float animation3(uint8_t z, const Ctx& c) {
-  float t = c.t * c.v;
-  float b = brocheTourne(z, t / A3_TOUR);
-  if (b >= 0) return b;
-  int8_t k = indexDans(CONTOUR, 3, z);
-  if (k >= 0) return ((uint32_t)(t / A3_PAS_CONTOUR) % 3 == (uint32_t)k) ? 1.0f : 0.15f;
+  float ph = fmodf(c.t * c.v / A3_PERIODE, 1.0f);
+  int8_t k = indexDans(KEBAB, 4, z);
+  if (k >= 0) return ((uint8_t)(ph * 4) == k) ? 1.0f : 0.0f;
+  k = indexDans(CONTOUR, 3, z);
+  if (k >= 0) return ((uint8_t)(fmodf(ph * 3.0f, 1.0f) * 3) == k) ? 1.0f : 0.0f;
   return 1.0f;
 }
 
-float origine(uint8_t z, const Ctx& c);
-
-// Enchaînement : les animations se succèdent en boucle, avec un fondu enchaîné entre deux.
-// Pour changer l'ordre ou la durée de chacune, modifiez cette liste (durée en ms à vitesse normale).
-const float A1_TOTAL = A1_ACCEL + 5 * A1_FONDU + A1_TENUE + A1_EXTINCTION;   // un cycle complet de l'animation 1
-struct Etape { FonctionEffet f; float duree; };
-const Etape ENCHAINEMENT[] = {
-  {animation1, 2 * A1_TOTAL},       // ≈ 27 s
-  {animation2, 20000},
-  {animation3, 15000},
-  {origine,    15000},
-};
-const uint8_t NB_ETAPES = sizeof(ENCHAINEMENT) / sizeof(ENCHAINEMENT[0]);
-const float FONDU_ENCHAINE = 700;
-
-float enchainement(uint8_t z, const Ctx& c) {
-  float total = 0;
-  for (uint8_t i = 0; i < NB_ETAPES; i++) total += ENCHAINEMENT[i].duree;
-  float t = fmodf(c.t * c.v, total), debut = 0;
-  uint8_t i = 0;
-  while (i < NB_ETAPES - 1 && t >= debut + ENCHAINEMENT[i].duree) debut += ENCHAINEMENT[i++].duree;
-  float local = t - debut;
-  Ctx c2 = c;
-  c2.t = (uint32_t)(local / c.v);
-  float x = ENCHAINEMENT[i].f(z, c2);
-  if (local < FONDU_ENCHAINE) {                       // fondu depuis la fin de l'animation précédente
-    const Etape& p = ENCHAINEMENT[(i + NB_ETAPES - 1) % NB_ETAPES];
-    c2.t = (uint32_t)((p.duree + local) / c.v);
-    float y = p.f(z, c2);
-    x = y + (x - y) * lisse(local / FONDU_ENCHAINE);
-  }
-  return x;
+// Animation 4 : cadre bleu et plaques chauffantes clignotent en alternance + broche qui tourne ;
+// DONER, KEBAB, contour, contour de la broche et décos allumés.
+const float A4_DEMI = 750, A4_TOUR = 1500;
+const float A4_CYCLE = 16 * A4_DEMI;
+float animation4(uint8_t z, const Ctx& c) {
+  float t = fmodf(c.t * c.v, A4_CYCLE);
+  float b = brocheTourne(z, t / A4_TOUR);
+  if (b >= 0) return b;
+  bool cadre = fmodf(t, 2 * A4_DEMI) < A4_DEMI;
+  if (z == Z_CADRE) return cadre ? 1.0f : 0.0f;
+  if (z == Z_PLAQUES) return cadre ? 0.0f : 1.0f;
+  return 1.0f;
 }
+
+// Enchaînement (mode « Toutes les animations en boucle ») : défini dans perso.h, car il enchaîne
+// aussi les animations personnalisées créées dans la page des réglages.
+float enchainement(uint8_t z, const Ctx& c);
 
 // ---------------------------------------------------------------- EFFETS (appliqués à toutes les zones)
 
-// Animation de démarrage : chaque zone s'allume progressivement en 2 s, puis la suivante
-// (les précédentes restent allumées). Toutes allumées : pause 2 s, extinction douce, on recommence.
-float allumageProgressif(uint8_t z, const Ctx& c) {
-  float etape = c.t * c.v / 2000.0f;                  // 1 étape = 2 s à vitesse normale
-  float s = fmodf(etape, c.n + 2.0f);
-  if (s < c.n) return borne01(s - c.rang);           // zones déjà allumées + zone en cours
-  if (s < c.n + 1) return 1.0f;                      // pause, tout allumé
-  return 1.0f - (s - c.n - 1);                       // extinction douce
-}
-
-// Une seule zone à la fois : elle s'allume en 2 s, puis s'éteint quand la suivante commence.
-float uneParUne(uint8_t z, const Ctx& c) {
-  float s = fmodf(c.t * c.v / 2000.0f, (float)c.n);
-  uint8_t cur = (uint8_t)s;
-  float f = s - cur;
-  if (c.rang == cur) return f;
-  if (c.rang == (cur + c.n - 1) % c.n) return borne01(1.0f - f * 4);   // la précédente s'éteint vite
-  return 0.0f;
-}
-
-// L'animation d'origine de l'enseigne : broche du kebab à tour de rôle, contour en chenillard, reste fixe.
-float origine(uint8_t z, const Ctx& c) {
-  float ph = phase(c, 2400.0f);
-  if (z <= 3) return ((uint8_t)(ph * 4) == z) ? 1.0f : 0.0f;                         // Z1-Z4 : broche du kebab
-  for (uint8_t k = 0; k < 3; k++)                                                      // contour
-    if (z == CONTOUR[k]) return ((uint8_t)(fmodf(ph * 3.0f, 1.0f) * 3) == k) ? 1.0f : 0.0f;
-  return 1.0f;                                                                         // le reste : fixe
-}
-
 float fixe(uint8_t z, const Ctx& c) { return 1.0f; }
-
-float respiration(uint8_t z, const Ctx& c) {
-  float mini = c.p * 0.5f;                            // réglage = luminosité au plus bas
-  return mini + (1 - mini) * (0.5f - 0.5f * cosf(2 * PI * phase(c, 4000.0f)));
-}
 
 float chenillard(uint8_t z, const Ctx& c) {
   float tete = phase(c, 3000.0f) * c.n;
@@ -210,8 +172,6 @@ float scintillement(uint8_t z, const Ctx& c) {
   return x > seuil ? 1.0f : 0.15f + x * 0.4f;
 }
 
-float clignotement(uint8_t z, const Ctx& c) { return phase(c, 1000.0f) < 0.5f ? 1.0f : 0.0f; }
-
 float alternance(uint8_t z, const Ctx& c) {
   return ((c.rang % 2) == 0) == (phase(c, 1200.0f) < 0.5f) ? 1.0f : 0.0f;
 }
@@ -224,20 +184,16 @@ float remplissage(uint8_t z, const Ctx& c) {
 // ---------------------------------------------------------------- LISTE DES ANIMATIONS
 // L'ordre est celui de la page web. La première est jouée au démarrage (modifiable dans la page des réglages).
 const Effet EFFETS[] = {
-  {"Toutes les animations en boucle", enchainement, nullptr,        true},    // lancée au démarrage
-  {"Allumage progressif", allumageProgressif, nullptr,               false},
-  {"Animation 1 : accélération", animation1, nullptr,              true},
-  {"Animation 2 : DONER / KEBAB", animation2, nullptr,             true},
-  {"Animation 3 : contour scintillant", animation3, nullptr,       true},
-  {"Animation d'origine", origine,            nullptr,               true},
-  {"Une par une",         uneParUne,          nullptr,               false},
-  {"Fixe",                fixe,               nullptr,               false},
-  {"Respiration",         respiration,        "Lumière au plus bas", false},
-  {"Chenillard",          chenillard,         "Longueur de traînée", false},
-  {"Vague",               vague,              nullptr,               false},
-  {"Scintillement",       scintillement,      "Densité",             false},
-  {"Clignotement",        clignotement,       nullptr,               false},
-  {"Alternance",          alternance,         nullptr,               false},
-  {"Remplissage",         remplissage,        nullptr,               false},
+  {"Toutes les animations en boucle", enchainement, nullptr,        true, 0},    // lancée au démarrage
+  {"Animation 1 : broche + allumages", animation1, nullptr,        true, A1_CYCLE},
+  {"Animation 2 : DONER / KEBAB", animation2, nullptr,             true, A2_CYCLE},
+  {"Animation 3 : d'origine", animation3, nullptr,                 true, A3_CYCLE},
+  {"Animation 4 : cadre / plaques", animation4, nullptr,           true, A4_CYCLE},
+  {"Fixe",                fixe,               nullptr,               false, 0},
+  {"Chenillard",          chenillard,         "Longueur de traînée", false, 0},
+  {"Vague",               vague,              nullptr,               false, 0},
+  {"Scintillement",       scintillement,      "Densité",             false, 0},
+  {"Alternance",          alternance,         nullptr,               false, 0},
+  {"Remplissage",         remplissage,        nullptr,               false, 0},
 };
 const uint8_t NB_EFFETS = sizeof(EFFETS) / sizeof(EFFETS[0]);
