@@ -106,7 +106,7 @@ float remplissage(uint8_t z, const Ctx& c) {
 // ---------------------------------------------------------------- LISTE DES ANIMATIONS
 // L'ordre est celui de la page web. La première est jouée au démarrage (modifiable dans la page des réglages).
 // Mode par défaut : DONER, texte KEBAB, contour de la broche et décos allumés, vague sur Kebab 1 → 4
-// (un tour en 1,6 s), plaques rouges en on / off (0,6 s allumées, 0,6 s éteintes). Le reste est éteint.
+// (un tour en 1,6 s). Le reste est éteint (plaques, contours, cadre).
 float modeEnseigne(uint8_t z, const Ctx& c) {
   if (z == Z_TXT_DONER || z == Z_TXT_KEBAB || z == Z_BROCHE || z == Z_DECOS) return 1.0f;
   int8_t k = indexDans(KEBAB, 4, z);
@@ -114,10 +114,6 @@ float modeEnseigne(uint8_t z, const Ctx& c) {
     float d = fmodf(phase(c, 1600.0f) - k / 4.0f + 1.0f, 1.0f);
     if (d > 0.5f) d = 1.0f - d;
     return lisse(1.0f - d / 0.375f);
-  }
-  if (z == Z_PLAQUES) {
-    float p = phase(c, 1200.0f);                      // 0..0,5 allumées, 0,5..1 éteintes, fondus courts
-    return p < 0.5f ? lisse(p / 0.07f) : 1.0f - lisse((p - 0.5f) / 0.07f);
   }
   return 0.0f;
 }

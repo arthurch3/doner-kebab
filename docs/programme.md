@@ -1,4 +1,4 @@
-# Programme de l'ESP32 (v5.18)
+# Programme de l'ESP32 (v5.19)
 
 ## Ce que fait le programme
 
@@ -28,7 +28,7 @@ animation (0 → 1)  →  pondération de la zone (min … max)  →  × luminos
 
 | Animation | Déroulement (un cycle) |
 |---|---|
-| **Mode enseigne (par défaut, au démarrage)** | DONER, texte KEBAB, contour de la broche et décos allumés ; vague sur Kebab 1 → 4 (un tour en 1,6 s) ; plaques rouges on / off (0,6 s / 0,6 s). |
+| **Mode enseigne (par défaut, au démarrage)** | DONER, texte KEBAB, contour de la broche et décos allumés ; vague sur Kebab 1 → 4 (un tour en 1,6 s). |
 | **Mode couleur** | 3 phases d'1 s : bleu (contours + cadre), rouge (DONER, KEBAB, plaques), broche + son contour + décos. |
 | **Toutes en boucle** | animations 1 → 4, chacune jouée une fois, avec un court fondu enchaîné |
 | **1** (4,3 s) | Broche qui tourne de plus en plus vite avec son contour et les décos (2 s) ; flashs : plaques, cadre, contours, DONER, KEBAB ; tout allumé ≈ 1 s. |
