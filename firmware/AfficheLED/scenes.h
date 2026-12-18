@@ -54,7 +54,7 @@ const Etape ANIM1[] = {   // Animation 1
   {CONTOURS,                                      ON_OFF,        2.4  , 0.2  , 0    , 0    , 0    , 0    },
   {TEXTE_DONER,                                   ON_OFF,        2.6  , 0.2  , 0    , 0    , 0    , 0    },
   {TEXTE_KEBAB,                                   ON_OFF,        2.6  , 0.2  , 0    , 0    , 0    , 0    },
-  {TOUT,                                          ON_OFF,        2.8  , 0.2  , 0.5  , 0.2  , 0    , 0    },
+  {TOUT,                                          ON_OFF,        2.8  , 2.2  , 0.5  , 0.2  , 0    , 0    },
 };
 
 const Etape ANIM2[] = {   // Animation 2
