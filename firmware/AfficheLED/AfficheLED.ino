@@ -30,6 +30,7 @@
 #include "secrets.h"
 #include "effets.h"
 #include "page.h"
+#include "icone.h"
 
 // ------------------------------------------------------------------ réglages mémorisés
 struct Reglages {
@@ -305,6 +306,10 @@ void demarrerServeur() {
   server.on("/api/effets", apiEffets);
   server.on("/api/set", apiSet);
   server.on("/reglages", pageReglages);
+  auto icone = []() { server.sendHeader("Cache-Control", "max-age=86400"); server.send_P(200, "image/png", (const char*)ICONE_PNG, ICONE_TAILLE); };
+  server.on("/apple-touch-icon.png", icone);
+  server.on("/apple-touch-icon-precomposed.png", icone);
+  server.on("/favicon.ico", icone);
   server.on("/style.css", []() { server.sendHeader("Cache-Control", "max-age=3600"); server.send_P(200, "text/css", CSS_COMMUN); });
   server.on("/update", HTTP_GET, pageReglages);
   server.on("/update", HTTP_POST, finUpdate, recevoirUpdate);

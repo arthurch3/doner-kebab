@@ -23,7 +23,7 @@ small,a{color:var(--m)}footer{display:flex;flex-wrap:wrap;gap:6px 16px;font-size
 
 const char PAGE_INDEX[] PROGMEM = R"HTML(<!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Affiche LED</title><link rel="stylesheet" href="/style.css"><style>
+<title>Affiche LED</title><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" type="image/png" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Kebab"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#101216"><link rel="stylesheet" href="/style.css"><style>
 #pw{display:block;width:100%;min-height:110px;font-size:30px;font-weight:700;border-radius:18px;letter-spacing:.02em;background:#2b2f39;color:var(--m)}
 #pw.on{background:var(--a);color:#1d1400;box-shadow:0 0 40px rgba(242,179,61,.35)}
 .fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
@@ -67,7 +67,7 @@ fetch('/api/effets').then(r=>r.json()).then(e=>{E=e;
 
 const char PAGE_REGLAGES[] PROGMEM = R"HTML(<!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Réglages - Affiche LED</title><link rel="stylesheet" href="/style.css"><style>
+<title>Réglages - Affiche LED</title><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/style.css"><style>
 .z{border-top:1px solid var(--l);padding:10px 0}.z:first-of-type{border:0}
 .zt{display:flex;align-items:center;gap:8px}.zt b{min-width:42px}.zt input{flex:1;min-width:0}
 .z .l>span{min-width:70px}.bar{height:5px;border-radius:3px;background:var(--l);overflow:hidden}.bar i{display:block;height:100%;background:var(--a);width:0}
