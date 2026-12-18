@@ -49,11 +49,11 @@ const Etape ANIM1[] = {   // Animation 1
   // zones                                       effet          début  durée  f.in   f.out  vitesse v.fin
   {CONTOUR_BROCHE | DECOS,                        ON_OFF,        0    , 2    , 0.2  , 0.1  , 0    , 0    },
   {BROCHE,                                        VAGUE,         0    , 2    , 0.2  , 0.1  , 0.8  , 0.15 },
-  {PLAQUES,                                       ON_OFF,        2    , 0.2  , 0.05 , 0.05 , 0    , 0    },
-  {CADRE,                                         ON_OFF,        2.2  , 0.2  , 0.05 , 0.05 , 0    , 0    },
-  {CONTOURS,                                      ON_OFF,        2.4  , 0.2  , 0.05 , 0.05 , 0    , 0    },
-  {TEXTE_DONER,                                   ON_OFF,        2.6  , 0.2  , 0.05 , 0.05 , 0    , 0    },
-  {TEXTE_KEBAB,                                   ON_OFF,        2.8  , 0.2  , 0.05 , 0.05 , 0    , 0    },
+  {PLAQUES,                                       ON_OFF,        2    , 0.1  , 0    , 0    , 0    , 0    },
+  {CADRE,                                         ON_OFF,        2.1  , 0.1  , 0    , 0    , 0    , 0    },
+  {CONTOURS,                                      ON_OFF,        2.2  , 0.1  , 0    , 0    , 0    , 0    },
+  {TEXTE_DONER,                                   ON_OFF,        2.3  , 0.2  , 0.05 , 0.05 , 0    , 0    },
+  {TEXTE_KEBAB,                                   ON_OFF,        2.3  , 0.2  , 0.05 , 0.05 , 0    , 0    },
   {TOUT,                                          ON_OFF,        3    , 1.3  , 0.1  , 0.2  , 0    , 0    },
 };
 
@@ -68,7 +68,7 @@ const Etape ANIM2[] = {   // Animation 2
 const Etape ANIM3[] = {   // Animation 3
   // zones                                       effet          début  durée  f.in   f.out  vitesse v.fin
   {TEXTE_DONER | TEXTE_KEBAB,                     CLIGNOTEMENT,  0    , 1.5  , 0    , 0    , 0.1  , 0.5  },
-  {CONTOUR_BROCHE,                                ON,            1.5  , 3.5  , 0.1  , 0    , 0    , 0    },
+  {CONTOUR_BROCHE | DECOS,                        ON,            1.5  , 3.5  , 0.1  , 0    , 0    , 0    },
   {BROCHE,                                        VAGUE,         2    , 3    , 0    , 0    , 1    , 0    },
   {PLAQUES,                                       ON,            2.5  , 2.5  , 0.1  , 0    , 0    , 0    },
   {CADRE,                                         ON,            3    , 2.5  , 0.1  , 0    , 0    , 0    },
@@ -83,9 +83,9 @@ const Etape ANIM4[] = {   // Animation 4
   {PLAQUES,                                       ON_OFF,        1.4  , 0.2  , 0    , 0    , 0    , 0    },
   {CONTOUR_BROCHE,                                ON_OFF,        1.6  , 0.2  , 0    , 0    , 0    , 0    },
   {BROCHE,                                        ON_OFF,        1.8  , 0.2  , 0    , 0    , 0    , 0    },
-  {BROCHE | CONTOUR_BROCHE,                       ON,            2    , 1.5  , 0.2  , 0    , 0    , 0    },
-  {TEXTE_DONER | TEXTE_KEBAB,                     ON,            2.5  , 1    , 0.2  , 0    , 0    , 0    },
-  {CONTOURS,                                      ALTERNANCE,    3.5  , 1.5  , 0    , 0    , 1    , 0    },
+  {TEXTE_DONER | TEXTE_KEBAB,                     ON,            2    , 0.5  , 0.2  , 0    , 0    , 0    },
+  {BROCHE | CONTOUR_BROCHE | DECOS,               ON,            2.5  , 1.5  , 0.2  , 0    , 0    , 0    },
+  {CONTOURS,                                      VAGUE,         4    , 1.5  , 0    , 0    , 1    , 0    },
 };
 
 const Scene SCENES[] = {

@@ -1,4 +1,4 @@
-# Programme de l'ESP32 (v5.6)
+# Programme de l'ESP32 (v5.7)
 
 ## Ce que fait le programme
 
