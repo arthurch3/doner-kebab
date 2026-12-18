@@ -5,7 +5,7 @@
 #pragma once
 #include <Arduino.h>
 
-#define VERSION_PROGRAMME "5.7"
+#define VERSION_PROGRAMME "5.8"
 
 const uint8_t NZ = 14;                                     // Z1 … Z14
 // Z1..Z7 = rangée de borniers du haut, Z8..Z14 = rangée du bas

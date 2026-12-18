@@ -85,8 +85,16 @@ float scintillement(uint8_t z, const Ctx& c) {
   return x > seuil ? 1.0f : 0.15f + x * 0.4f;
 }
 
+// Alternance des contours bleus en 4 états (0,6 s chacun à vitesse normale) :
+//   1 = contour 1 ; 2 = contours 1 + 2 ; 3 = contour 3 ; 4 = contours 3 + 2.
+// Le contour de la broche et les décos restent allumés ; les autres zones sont éteintes.
 float alternance(uint8_t z, const Ctx& c) {
-  return ((c.rang % 2) == 0) == (phase(c, 1200.0f) < 0.5f) ? 1.0f : 0.0f;
+  if (z == Z_BROCHE || z == Z_DECOS) return 1.0f;
+  int8_t k = indexDans(CONTOUR, 3, z);
+  if (k < 0) return 0.0f;
+  static const uint8_t ETATS[4] = {0b001, 0b011, 0b100, 0b110};   // bit 0 = contour 1, bit 1 = contour 2…
+  uint8_t e = (uint8_t)(phase(c, 2400.0f) * 4) & 3;
+  return (ETATS[e] >> k) & 1 ? 1.0f : 0.0f;
 }
 
 float remplissage(uint8_t z, const Ctx& c) {
