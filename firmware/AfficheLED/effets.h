@@ -85,16 +85,18 @@ float scintillement(uint8_t z, const Ctx& c) {
   return x > seuil ? 1.0f : 0.15f + x * 0.4f;
 }
 
-// Alternance des contours bleus en 4 états (0,6 s chacun à vitesse normale) :
-//   1 = contour 1 ; 2 = contours 1 + 2 ; 3 = contour 3 ; 4 = contours 3 + 2.
-// Le contour de la broche et les décos restent allumés ; les autres zones sont éteintes.
+// Alternance en 4 états (0,6 s chacun à vitesse normale), contour de la broche et décos toujours allumés :
+//   1 = contour 1 + groupe A ; 2 = contour 2 ; 3 = contour 3 + groupe B ; 4 = contour 2.
+//   Groupe A : DONER, Kebab 1, Kebab 3, cadre bleu.  Groupe B : KEBAB, Kebab 2, Kebab 4, plaques.
 float alternance(uint8_t z, const Ctx& c) {
   if (z == Z_BROCHE || z == Z_DECOS) return 1.0f;
+  uint8_t e = (uint8_t)(phase(c, 2400.0f) * 4) & 3;          // état 0..3
   int8_t k = indexDans(CONTOUR, 3, z);
-  if (k < 0) return 0.0f;
-  static const uint8_t ETATS[4] = {0b001, 0b011, 0b100, 0b110};   // bit 0 = contour 1, bit 1 = contour 2…
-  uint8_t e = (uint8_t)(phase(c, 2400.0f) * 4) & 3;
-  return (ETATS[e] >> k) & 1 ? 1.0f : 0.0f;
+  if (k >= 0) { static const int8_t C[4] = {0, 1, 2, 1}; return C[e] == k ? 1.0f : 0.0f; }
+  bool groupeA = z == Z_TXT_DONER || z == KEBAB[0] || z == KEBAB[2] || z == Z_CADRE;
+  if (e == 0) return groupeA ? 1.0f : 0.0f;
+  if (e == 2) return groupeA ? 0.0f : 1.0f;
+  return 0.0f;
 }
 
 float remplissage(uint8_t z, const Ctx& c) {
