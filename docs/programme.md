@@ -1,4 +1,4 @@
-# Programme de l'ESP32 (v5.11)
+# Programme de l'ESP32 (v5.12)
 
 ## Ce que fait le programme
 

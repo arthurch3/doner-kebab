@@ -52,9 +52,9 @@ const Etape ANIM1[] = {   // Animation 1
   {PLAQUES,                                       ON_OFF,        2    , 0.2  , 0    , 0    , 0    , 0    },
   {CADRE,                                         ON_OFF,        2.2  , 0.2  , 0    , 0    , 0    , 0    },
   {CONTOURS,                                      ON_OFF,        2.4  , 0.2  , 0    , 0    , 0    , 0    },
-  {TEXTE_DONER,                                   ON_OFF,        2.6  , 0.2  , 0.05 , 0.05 , 0    , 0    },
-  {TEXTE_KEBAB,                                   ON_OFF,        2.6  , 0.2  , 0.05 , 0.05 , 0    , 0    },
-  {TOUT,                                          ON_OFF,        2.8  , 2.2  , 0.1  , 0.2  , 0    , 0    },
+  {TEXTE_DONER,                                   ON_OFF,        2.6  , 0.2  , 0    , 0    , 0    , 0    },
+  {TEXTE_KEBAB,                                   ON_OFF,        2.6  , 0.2  , 0    , 0    , 0    , 0    },
+  {TOUT,                                          ON_OFF,        2.8  , 0.2  , 0.5  , 0.2  , 0    , 0    },
 };
 
 const Etape ANIM2[] = {   // Animation 2
@@ -82,10 +82,11 @@ const Etape ANIM4[] = {   // Animation 4
   {CADRE,                                         ON_OFF,        1.2  , 0.2  , 0    , 0    , 0    , 0    },
   {PLAQUES,                                       ON_OFF,        1.4  , 0.2  , 0    , 0    , 0    , 0    },
   {CONTOUR_BROCHE,                                ON_OFF,        1.6  , 0.2  , 0    , 0    , 0    , 0    },
-  {BROCHE,                                        ON_OFF,        1.8  , 0.2  , 0    , 0    , 0    , 0    },
-  {TEXTE_DONER | TEXTE_KEBAB,                     ON,            2    , 0.5  , 0.2  , 0    , 0    , 0    },
-  {BROCHE | CONTOUR_BROCHE | DECOS,               ON,            2.5  , 1.5  , 0.2  , 0    , 0    , 0    },
-  {CONTOURS,                                      VAGUE,         4    , 1.5  , 0    , 0    , 1    , 0    },
+  {DECOS,                                         ON_OFF,        1.8  , 0.2  , 0    , 0    , 0    , 0    },
+  {BROCHE,                                        ON_OFF,        2    , 0.2  , 0    , 0    , 0    , 0    },
+  {TEXTE_DONER | TEXTE_KEBAB,                     ON,            2.2  , 0.5  , 0.2  , 0    , 0    , 0    },
+  {BROCHE | CONTOUR_BROCHE | DECOS,               ON,            2.7  , 1    , 0.2  , 0    , 0    , 0    },
+  {CONTOURS,                                      VAGUE,         3.7  , 1.5  , 0    , 0    , 1    , 0    },
 };
 
 const Scene SCENES[] = {
