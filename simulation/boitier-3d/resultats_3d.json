@@ -1,0 +1,1120 @@
+{
+ "actuel": {
+  "pe": [
+   {
+    "nom": "secteur",
+    "cote": "arriere",
+    "x": 30.0,
+    "z": 12.5,
+    "pg": 7,
+    "af": 15,
+    "rc": 8.7,
+    "prof": 5.5,
+    "serrage": [
+     3,
+     6.5
+    ],
+    "sail": 22,
+    "sol": 1.3,
+    "levre": 10.8,
+    "cle": 2.6,
+    "voisins": [
+     [
+      2.6,
+      "pontet"
+     ],
+     [
+      3.0,
+      "carte + rails"
+     ],
+     [
+      9.8,
+      "J1"
+     ],
+     [
+      10.8,
+      "colonne de vis"
+     ]
+    ]
+   },
+   {
+    "nom": "Z1-Z7",
+    "cote": "avant",
+    "x": 34.0,
+    "z": 17.0,
+    "pg": 13.5,
+    "af": 24,
+    "rc": 13.9,
+    "prof": 6.5,
+    "serrage": [
+     6,
+     12
+    ],
+    "sail": 26,
+    "sol": 0.6,
+    "levre": 1.1,
+    "cle": 2.0,
+    "voisins": [
+     [
+      2.0,
+      "carte + rails"
+     ],
+     [
+      9.6,
+      "colonne de vis"
+     ]
+    ]
+   },
+   {
+    "nom": "Z8-Z14",
+    "cote": "avant",
+    "x": 102.0,
+    "z": 17.0,
+    "pg": 13.5,
+    "af": 24,
+    "rc": 13.9,
+    "prof": 6.5,
+    "serrage": [
+     6,
+     12
+    ],
+    "sail": 26,
+    "sol": 0.6,
+    "levre": 1.1,
+    "cle": 2.0,
+    "voisins": [
+     [
+      2.0,
+      "carte + rails"
+     ],
+     [
+      8.8,
+      "J110"
+     ],
+     [
+      8.8,
+      "J112"
+     ],
+     [
+      11.2,
+      "J108"
+     ]
+    ]
+   }
+  ],
+  "fils": [
+   {
+    "pe": "secteur",
+    "borne": "J1 L",
+    "R": 12.5,
+    "prof": 7.5,
+    "jeu": [
+     2.1,
+     "carte + rails"
+    ],
+    "longueur": 12
+   },
+   {
+    "pe": "secteur",
+    "borne": "J1 N",
+    "R": 8.7,
+    "prof": 7.5,
+    "jeu": [
+     2.1,
+     "carte + rails"
+    ],
+    "longueur": 13
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J107 Z7",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 344
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J107 COM",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 349
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J103 Z3",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 302
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J103 COM",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 307
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J103 Z4",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 312
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J101 Z1",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 281
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J101 COM",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 286
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J101 Z2",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 291
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J105 Z5",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 323
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J105 COM",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 328
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J105 Z6",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 333
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J110 Z10",
+    "R": 4.4,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 22
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J110 COM",
+    "R": 4.4,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 17
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J110 Z11",
+    "R": 7.7,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 12
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J112 Z12",
+    "R": 4.4,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 17
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J112 COM",
+    "R": 4.4,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 22
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J112 Z13",
+    "R": 4.4,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 27
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J108 Z8",
+    "R": 7.0,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 43
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J108 COM",
+    "R": 5.6,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 38
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J108 Z9",
+    "R": 4.4,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 33
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J114 Z14",
+    "R": 5.7,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 38
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J114 COM",
+    "R": 7.1,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 43
+   }
+  ]
+ },
+ "propose_PG13.5": {
+  "pe": [
+   {
+    "nom": "secteur",
+    "cote": "arriere",
+    "x": 30.5,
+    "z": 11.7,
+    "pg": 7,
+    "af": 15,
+    "rc": 8.7,
+    "prof": 5.5,
+    "serrage": [
+     3,
+     6.5
+    ],
+    "sail": 22,
+    "sol": 0.5,
+    "levre": 11.6,
+    "cle": 2.1,
+    "voisins": [
+     [
+      2.1,
+      "pontet"
+     ],
+     [
+      3.0,
+      "carte + rails"
+     ],
+     [
+      9.8,
+      "J1"
+     ],
+     [
+      11.3,
+      "colonne de vis"
+     ]
+    ]
+   },
+   {
+    "nom": "Z1-Z7",
+    "cote": "avant",
+    "x": 27.0,
+    "z": 17.0,
+    "pg": 13.5,
+    "af": 24,
+    "rc": 13.9,
+    "prof": 6.5,
+    "serrage": [
+     6,
+     12
+    ],
+    "sail": 26,
+    "sol": 0.6,
+    "levre": 1.1,
+    "cle": 2.0,
+    "voisins": [
+     [
+      2.0,
+      "carte + rails"
+     ],
+     [
+      2.6,
+      "colonne de vis"
+     ],
+     [
+      4.3,
+      "presse-\u00e9toupe Z8-Z14"
+     ],
+     [
+      7.6,
+      "pontet"
+     ]
+    ]
+   },
+   {
+    "nom": "Z8-Z14",
+    "cote": "avant",
+    "x": 59.0,
+    "z": 17.0,
+    "pg": 13.5,
+    "af": 24,
+    "rc": 13.9,
+    "prof": 6.5,
+    "serrage": [
+     6,
+     12
+    ],
+    "sail": 26,
+    "sol": 0.6,
+    "levre": 1.1,
+    "cle": 2.0,
+    "voisins": [
+     [
+      2.0,
+      "carte + rails"
+     ],
+     [
+      4.3,
+      "presse-\u00e9toupe Z1-Z7"
+     ],
+     [
+      8.8,
+      "J108"
+     ]
+    ]
+   }
+  ],
+  "fils": [
+   {
+    "pe": "secteur",
+    "borne": "J1 L",
+    "R": 10.2,
+    "prof": 7.5,
+    "jeu": [
+     1.6,
+     "carte + rails"
+    ],
+    "longueur": 13
+   },
+   {
+    "pe": "secteur",
+    "borne": "J1 N",
+    "R": 10.2,
+    "prof": 7.5,
+    "jeu": [
+     1.6,
+     "carte + rails"
+    ],
+    "longueur": 13
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J107 Z7",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 338
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J107 COM",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 343
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J103 Z3",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 296
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J103 COM",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 301
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J103 Z4",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 306
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J101 Z1",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 275
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J101 COM",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 280
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J101 Z2",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 285
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J105 Z5",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 317
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J105 COM",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 322
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J105 Z6",
+    "R": 7.9,
+    "prof": 189.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 327
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J110 Z10",
+    "R": 6.0,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 39
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J110 COM",
+    "R": 7.4,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 44
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J110 Z11",
+    "R": 7.6,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 49
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J112 Z12",
+    "R": 7.6,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 60
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J112 COM",
+    "R": 7.6,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 65
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J112 Z13",
+    "R": 7.6,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 70
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J108 Z8",
+    "R": 4.4,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 18
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J108 COM",
+    "R": 4.4,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 23
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J108 Z9",
+    "R": 4.4,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 28
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J114 Z14",
+    "R": 7.6,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 81
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J114 COM",
+    "R": 7.6,
+    "prof": 6.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 86
+   }
+  ]
+ },
+ "propose_PG11": {
+  "pe": [
+   {
+    "nom": "secteur",
+    "cote": "arriere",
+    "x": 30.5,
+    "z": 11.7,
+    "pg": 7,
+    "af": 15,
+    "rc": 8.7,
+    "prof": 5.5,
+    "serrage": [
+     3,
+     6.5
+    ],
+    "sail": 22,
+    "sol": 0.5,
+    "levre": 11.6,
+    "cle": 2.1,
+    "voisins": [
+     [
+      2.1,
+      "pontet"
+     ],
+     [
+      3.0,
+      "carte + rails"
+     ],
+     [
+      9.8,
+      "J1"
+     ],
+     [
+      11.3,
+      "colonne de vis"
+     ]
+    ]
+   },
+   {
+    "nom": "Z1-Z7",
+    "cote": "avant",
+    "x": 27.0,
+    "z": 17.0,
+    "pg": 11,
+    "af": 22,
+    "rc": 12.7,
+    "prof": 5.5,
+    "serrage": [
+     5,
+     10
+    ],
+    "sail": 25,
+    "sol": 1.8,
+    "levre": 2.3,
+    "cle": 3.0,
+    "voisins": [
+     [
+      3.0,
+      "carte + rails"
+     ],
+     [
+      3.8,
+      "colonne de vis"
+     ],
+     [
+      6.6,
+      "presse-\u00e9toupe Z8-Z14"
+     ],
+     [
+      9.1,
+      "pontet"
+     ]
+    ]
+   },
+   {
+    "nom": "Z8-Z14",
+    "cote": "avant",
+    "x": 59.0,
+    "z": 17.0,
+    "pg": 11,
+    "af": 22,
+    "rc": 12.7,
+    "prof": 5.5,
+    "serrage": [
+     5,
+     10
+    ],
+    "sail": 25,
+    "sol": 1.8,
+    "levre": 2.3,
+    "cle": 3.0,
+    "voisins": [
+     [
+      3.0,
+      "carte + rails"
+     ],
+     [
+      6.6,
+      "presse-\u00e9toupe Z1-Z7"
+     ],
+     [
+      9.8,
+      "J108"
+     ]
+    ]
+   }
+  ],
+  "fils": [
+   {
+    "pe": "secteur",
+    "borne": "J1 L",
+    "R": 10.2,
+    "prof": 7.5,
+    "jeu": [
+     1.6,
+     "carte + rails"
+    ],
+    "longueur": 13
+   },
+   {
+    "pe": "secteur",
+    "borne": "J1 N",
+    "R": 10.2,
+    "prof": 7.5,
+    "jeu": [
+     1.6,
+     "carte + rails"
+    ],
+    "longueur": 13
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J107 Z7",
+    "R": 7.9,
+    "prof": 190.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 339
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J107 COM",
+    "R": 7.9,
+    "prof": 190.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 344
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J103 Z3",
+    "R": 7.9,
+    "prof": 190.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 297
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J103 COM",
+    "R": 7.9,
+    "prof": 190.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 302
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J103 Z4",
+    "R": 7.9,
+    "prof": 190.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 307
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J101 Z1",
+    "R": 7.9,
+    "prof": 190.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 276
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J101 COM",
+    "R": 7.9,
+    "prof": 190.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 281
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J101 Z2",
+    "R": 7.9,
+    "prof": 190.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 286
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J105 Z5",
+    "R": 7.9,
+    "prof": 190.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 318
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J105 COM",
+    "R": 7.9,
+    "prof": 190.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 323
+   },
+   {
+    "pe": "Z1-Z7",
+    "borne": "J105 Z6",
+    "R": 7.9,
+    "prof": 190.4,
+    "jeu": [
+     0.6,
+     "J1"
+    ],
+    "longueur": 328
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J110 Z10",
+    "R": 6.6,
+    "prof": 7.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 40
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J110 COM",
+    "R": 8.0,
+    "prof": 7.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 45
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J110 Z11",
+    "R": 8.6,
+    "prof": 7.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 50
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J112 Z12",
+    "R": 8.6,
+    "prof": 7.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 61
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J112 COM",
+    "R": 8.6,
+    "prof": 7.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 66
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J112 Z13",
+    "R": 8.6,
+    "prof": 7.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 71
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J108 Z8",
+    "R": 4.9,
+    "prof": 7.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 19
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J108 COM",
+    "R": 4.9,
+    "prof": 7.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 24
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J108 Z9",
+    "R": 4.9,
+    "prof": 7.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 29
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J114 Z14",
+    "R": 8.6,
+    "prof": 7.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 82
+   },
+   {
+    "pe": "Z8-Z14",
+    "borne": "J114 COM",
+    "R": 8.6,
+    "prof": 7.5,
+    "jeu": [
+     2.9,
+     "carte + rails"
+    ],
+    "longueur": 87
+   }
+  ]
+ }
+}

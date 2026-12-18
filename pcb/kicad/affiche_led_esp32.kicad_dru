@@ -1,0 +1,11 @@
+(version 1)
+# Isolation renforcée entre basse tension (BT_*) et tout ce qui est relié au secteur (HS_*, HT_*)
+(rule "isolation_BT_HT"
+  (condition "A.NetName == 'BT_*' && (B.NetName == 'HT_*' || B.NetName == 'HS_*')")
+  (constraint clearance (min 6mm)))
+# Distance entre conducteurs à potentiels secteur différents (325 V crête)
+(rule "secteur"
+  (condition "A.NetName == 'HT_*' && A.NetName != B.NetName")
+  (constraint clearance (min 1.5mm)))
+(rule "rayons_thermiques"
+  (constraint min_resolved_spokes 1))

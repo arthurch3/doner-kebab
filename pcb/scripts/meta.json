@@ -1,0 +1,1304 @@
+{
+ "parts": [
+  {
+   "ref": "H1",
+   "val": "M3",
+   "lcsc": "",
+   "fp": "MountingHole_3.2mm_M3",
+   "asm": false
+  },
+  {
+   "ref": "H2",
+   "val": "M3",
+   "lcsc": "",
+   "fp": "MountingHole_3.2mm_M3",
+   "asm": false
+  },
+  {
+   "ref": "H3",
+   "val": "M3",
+   "lcsc": "",
+   "fp": "MountingHole_3.2mm_M3",
+   "asm": false
+  },
+  {
+   "ref": "H4",
+   "val": "M3",
+   "lcsc": "",
+   "fp": "MountingHole_3.2mm_M3",
+   "asm": false
+  },
+  {
+   "ref": "J1",
+   "val": "SECTEUR L N",
+   "lcsc": "C474881",
+   "fp": "TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",
+   "asm": true
+  },
+  {
+   "ref": "F1",
+   "val": "5TR 500mA 250V",
+   "lcsc": "C24688",
+   "fp": "Fuseholder_TR5_Littelfuse_No560_No460",
+   "asm": true
+  },
+  {
+   "ref": "RV1",
+   "val": "10D471K",
+   "lcsc": "C317795",
+   "fp": "RV_Disc_D12mm_W4.2mm_P7.5mm",
+   "asm": true
+  },
+  {
+   "ref": "D1",
+   "val": "M7",
+   "lcsc": "C95872",
+   "fp": "D_SMA",
+   "asm": true
+  },
+  {
+   "ref": "D2",
+   "val": "M7",
+   "lcsc": "C95872",
+   "fp": "D_SMA",
+   "asm": true
+  },
+  {
+   "ref": "D3",
+   "val": "M7",
+   "lcsc": "C95872",
+   "fp": "D_SMA",
+   "asm": true
+  },
+  {
+   "ref": "D4",
+   "val": "M7",
+   "lcsc": "C95872",
+   "fp": "D_SMA",
+   "asm": true
+  },
+  {
+   "ref": "U2",
+   "val": "HLK-PM12",
+   "lcsc": "C209905",
+   "fp": "Converter_ACDC_Hi-Link_HLK-PMxx",
+   "asm": true
+  },
+  {
+   "ref": "C2",
+   "val": "100uF 25V",
+   "lcsc": "C179802",
+   "fp": "CP_Elec_6.3x7.7",
+   "asm": true
+  },
+  {
+   "ref": "U1",
+   "val": "HLK-5M05",
+   "lcsc": "C209907",
+   "fp": "Converter_ACDC_Hi-Link_HLK-5Mxx",
+   "asm": true
+  },
+  {
+   "ref": "D5",
+   "val": "SS14",
+   "lcsc": "C2480",
+   "fp": "D_SMA",
+   "asm": true
+  },
+  {
+   "ref": "C1",
+   "val": "100uF 25V",
+   "lcsc": "C179802",
+   "fp": "CP_Elec_6.3x7.7",
+   "asm": true
+  },
+  {
+   "ref": "J4",
+   "val": "ESP32 DevKit",
+   "lcsc": "",
+   "fp": "PinSocket_1x19_P2.54mm_Vertical",
+   "asm": false
+  },
+  {
+   "ref": "J3",
+   "val": "ESP32 DevKit",
+   "lcsc": "",
+   "fp": "PinSocket_1x19_P2.54mm_Vertical",
+   "asm": false
+  },
+  {
+   "ref": "J5",
+   "val": "ESP32 DevKit",
+   "lcsc": "",
+   "fp": "PinSocket_1x19_P2.54mm_Vertical",
+   "asm": false
+  },
+  {
+   "ref": "J2",
+   "val": "BOUTON",
+   "lcsc": "C474881",
+   "fp": "TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",
+   "asm": true
+  },
+  {
+   "ref": "J101",
+   "val": "Z1 COM Z2",
+   "lcsc": "C474882",
+   "fp": "TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal",
+   "asm": true
+  },
+  {
+   "ref": "J103",
+   "val": "Z3 COM Z4",
+   "lcsc": "C474882",
+   "fp": "TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal",
+   "asm": true
+  },
+  {
+   "ref": "J105",
+   "val": "Z5 COM Z6",
+   "lcsc": "C474882",
+   "fp": "TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal",
+   "asm": true
+  },
+  {
+   "ref": "J107",
+   "val": "Z7 COM",
+   "lcsc": "C474881",
+   "fp": "TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",
+   "asm": true
+  },
+  {
+   "ref": "R601",
+   "val": "10k 1W",
+   "lcsc": "C25718",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "R701",
+   "val": "10k 1W",
+   "lcsc": "C25718",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "Q101",
+   "val": "FQD2N60CTM",
+   "lcsc": "C5386",
+   "fp": "TO-252-2",
+   "asm": true
+  },
+  {
+   "ref": "Q201",
+   "val": "MMBT3904",
+   "lcsc": "C20526",
+   "fp": "SOT-23",
+   "asm": true
+  },
+  {
+   "ref": "R501",
+   "val": "68R",
+   "lcsc": "C17802",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R401",
+   "val": "1k",
+   "lcsc": "C17513",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R301",
+   "val": "100k",
+   "lcsc": "C149504",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R201",
+   "val": "4.7k",
+   "lcsc": "C17673",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "C301",
+   "val": "100nF",
+   "lcsc": "C49678",
+   "fp": "C_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "U101",
+   "val": "TLP250H(TP1,F)",
+   "lcsc": "C3002258",
+   "fp": "SMDIP-8_W9.53mm",
+   "asm": true
+  },
+  {
+   "ref": "R101",
+   "val": "150R",
+   "lcsc": "C17471",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R602",
+   "val": "6.8k 1W",
+   "lcsc": "C26073",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "R702",
+   "val": "6.8k 1W",
+   "lcsc": "C26073",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "Q102",
+   "val": "FQD2N60CTM",
+   "lcsc": "C5386",
+   "fp": "TO-252-2",
+   "asm": true
+  },
+  {
+   "ref": "Q202",
+   "val": "MMBT3904",
+   "lcsc": "C20526",
+   "fp": "SOT-23",
+   "asm": true
+  },
+  {
+   "ref": "R502",
+   "val": "68R",
+   "lcsc": "C17802",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R402",
+   "val": "1k",
+   "lcsc": "C17513",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R302",
+   "val": "100k",
+   "lcsc": "C149504",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R202",
+   "val": "4.7k",
+   "lcsc": "C17673",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "C302",
+   "val": "100nF",
+   "lcsc": "C49678",
+   "fp": "C_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "U102",
+   "val": "TLP250H(TP1,F)",
+   "lcsc": "C3002258",
+   "fp": "SMDIP-8_W9.53mm",
+   "asm": true
+  },
+  {
+   "ref": "R102",
+   "val": "150R",
+   "lcsc": "C17471",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R603",
+   "val": "6.8k 1W",
+   "lcsc": "C26073",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "R703",
+   "val": "6.8k 1W",
+   "lcsc": "C26073",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "Q103",
+   "val": "FQD2N60CTM",
+   "lcsc": "C5386",
+   "fp": "TO-252-2",
+   "asm": true
+  },
+  {
+   "ref": "Q203",
+   "val": "MMBT3904",
+   "lcsc": "C20526",
+   "fp": "SOT-23",
+   "asm": true
+  },
+  {
+   "ref": "R503",
+   "val": "68R",
+   "lcsc": "C17802",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R403",
+   "val": "1k",
+   "lcsc": "C17513",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R303",
+   "val": "100k",
+   "lcsc": "C149504",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R203",
+   "val": "4.7k",
+   "lcsc": "C17673",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "C303",
+   "val": "100nF",
+   "lcsc": "C49678",
+   "fp": "C_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "U103",
+   "val": "TLP250H(TP1,F)",
+   "lcsc": "C3002258",
+   "fp": "SMDIP-8_W9.53mm",
+   "asm": true
+  },
+  {
+   "ref": "R103",
+   "val": "150R",
+   "lcsc": "C17471",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R604",
+   "val": "10k 1W",
+   "lcsc": "C25718",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "R704",
+   "val": "10k 1W",
+   "lcsc": "C25718",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "Q104",
+   "val": "FQD2N60CTM",
+   "lcsc": "C5386",
+   "fp": "TO-252-2",
+   "asm": true
+  },
+  {
+   "ref": "Q204",
+   "val": "MMBT3904",
+   "lcsc": "C20526",
+   "fp": "SOT-23",
+   "asm": true
+  },
+  {
+   "ref": "R504",
+   "val": "68R",
+   "lcsc": "C17802",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R404",
+   "val": "1k",
+   "lcsc": "C17513",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R304",
+   "val": "100k",
+   "lcsc": "C149504",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R204",
+   "val": "4.7k",
+   "lcsc": "C17673",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "C304",
+   "val": "100nF",
+   "lcsc": "C49678",
+   "fp": "C_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "U104",
+   "val": "TLP250H(TP1,F)",
+   "lcsc": "C3002258",
+   "fp": "SMDIP-8_W9.53mm",
+   "asm": true
+  },
+  {
+   "ref": "R104",
+   "val": "150R",
+   "lcsc": "C17471",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R605",
+   "val": "6.8k 1W",
+   "lcsc": "C26073",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "R705",
+   "val": "6.8k 1W",
+   "lcsc": "C26073",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "Q105",
+   "val": "FQD2N60CTM",
+   "lcsc": "C5386",
+   "fp": "TO-252-2",
+   "asm": true
+  },
+  {
+   "ref": "Q205",
+   "val": "MMBT3904",
+   "lcsc": "C20526",
+   "fp": "SOT-23",
+   "asm": true
+  },
+  {
+   "ref": "R505",
+   "val": "68R",
+   "lcsc": "C17802",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R405",
+   "val": "1k",
+   "lcsc": "C17513",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R305",
+   "val": "100k",
+   "lcsc": "C149504",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R205",
+   "val": "4.7k",
+   "lcsc": "C17673",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "C305",
+   "val": "100nF",
+   "lcsc": "C49678",
+   "fp": "C_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "U105",
+   "val": "TLP250H(TP1,F)",
+   "lcsc": "C3002258",
+   "fp": "SMDIP-8_W9.53mm",
+   "asm": true
+  },
+  {
+   "ref": "R105",
+   "val": "150R",
+   "lcsc": "C17471",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R606",
+   "val": "6.8k 1W",
+   "lcsc": "C26073",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "R706",
+   "val": "6.8k 1W",
+   "lcsc": "C26073",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "Q106",
+   "val": "FQD2N60CTM",
+   "lcsc": "C5386",
+   "fp": "TO-252-2",
+   "asm": true
+  },
+  {
+   "ref": "Q206",
+   "val": "MMBT3904",
+   "lcsc": "C20526",
+   "fp": "SOT-23",
+   "asm": true
+  },
+  {
+   "ref": "R506",
+   "val": "68R",
+   "lcsc": "C17802",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R406",
+   "val": "1k",
+   "lcsc": "C17513",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R306",
+   "val": "100k",
+   "lcsc": "C149504",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R206",
+   "val": "4.7k",
+   "lcsc": "C17673",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "C306",
+   "val": "100nF",
+   "lcsc": "C49678",
+   "fp": "C_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "U106",
+   "val": "TLP250H(TP1,F)",
+   "lcsc": "C3002258",
+   "fp": "SMDIP-8_W9.53mm",
+   "asm": true
+  },
+  {
+   "ref": "R106",
+   "val": "150R",
+   "lcsc": "C17471",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R607",
+   "val": "6.8k 1W",
+   "lcsc": "C26073",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "R707",
+   "val": "6.8k 1W",
+   "lcsc": "C26073",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "Q107",
+   "val": "FQD2N60CTM",
+   "lcsc": "C5386",
+   "fp": "TO-252-2",
+   "asm": true
+  },
+  {
+   "ref": "Q207",
+   "val": "MMBT3904",
+   "lcsc": "C20526",
+   "fp": "SOT-23",
+   "asm": true
+  },
+  {
+   "ref": "R507",
+   "val": "68R",
+   "lcsc": "C17802",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R407",
+   "val": "1k",
+   "lcsc": "C17513",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R307",
+   "val": "100k",
+   "lcsc": "C149504",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R207",
+   "val": "4.7k",
+   "lcsc": "C17673",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "C307",
+   "val": "100nF",
+   "lcsc": "C49678",
+   "fp": "C_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "U107",
+   "val": "TLP250H(TP1,F)",
+   "lcsc": "C3002258",
+   "fp": "SMDIP-8_W9.53mm",
+   "asm": true
+  },
+  {
+   "ref": "R107",
+   "val": "150R",
+   "lcsc": "C17471",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "J108",
+   "val": "Z8 COM Z9",
+   "lcsc": "C474882",
+   "fp": "TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal",
+   "asm": true
+  },
+  {
+   "ref": "J110",
+   "val": "Z10 COM Z11",
+   "lcsc": "C474882",
+   "fp": "TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal",
+   "asm": true
+  },
+  {
+   "ref": "J112",
+   "val": "Z12 COM Z13",
+   "lcsc": "C474882",
+   "fp": "TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal",
+   "asm": true
+  },
+  {
+   "ref": "J114",
+   "val": "Z14 COM",
+   "lcsc": "C474881",
+   "fp": "TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",
+   "asm": true
+  },
+  {
+   "ref": "R608",
+   "val": "3.3k 1W",
+   "lcsc": "C31884",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "R708",
+   "val": "4.7k 1W",
+   "lcsc": "C33178",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "Q108",
+   "val": "FQD2N60CTM",
+   "lcsc": "C5386",
+   "fp": "TO-252-2",
+   "asm": true
+  },
+  {
+   "ref": "Q208",
+   "val": "MMBT3904",
+   "lcsc": "C20526",
+   "fp": "SOT-23",
+   "asm": true
+  },
+  {
+   "ref": "R508",
+   "val": "68R",
+   "lcsc": "C17802",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R408",
+   "val": "1k",
+   "lcsc": "C17513",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R308",
+   "val": "100k",
+   "lcsc": "C149504",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R208",
+   "val": "4.7k",
+   "lcsc": "C17673",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "C308",
+   "val": "100nF",
+   "lcsc": "C49678",
+   "fp": "C_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "U108",
+   "val": "TLP250H(TP1,F)",
+   "lcsc": "C3002258",
+   "fp": "SMDIP-8_W9.53mm",
+   "asm": true
+  },
+  {
+   "ref": "R108",
+   "val": "150R",
+   "lcsc": "C17471",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R609",
+   "val": "3.3k 1W",
+   "lcsc": "C31884",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "R709",
+   "val": "4.7k 1W",
+   "lcsc": "C33178",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "Q109",
+   "val": "FQD2N60CTM",
+   "lcsc": "C5386",
+   "fp": "TO-252-2",
+   "asm": true
+  },
+  {
+   "ref": "Q209",
+   "val": "MMBT3904",
+   "lcsc": "C20526",
+   "fp": "SOT-23",
+   "asm": true
+  },
+  {
+   "ref": "R509",
+   "val": "68R",
+   "lcsc": "C17802",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R409",
+   "val": "1k",
+   "lcsc": "C17513",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R309",
+   "val": "100k",
+   "lcsc": "C149504",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R209",
+   "val": "4.7k",
+   "lcsc": "C17673",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "C309",
+   "val": "100nF",
+   "lcsc": "C49678",
+   "fp": "C_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "U109",
+   "val": "TLP250H(TP1,F)",
+   "lcsc": "C3002258",
+   "fp": "SMDIP-8_W9.53mm",
+   "asm": true
+  },
+  {
+   "ref": "R109",
+   "val": "150R",
+   "lcsc": "C17471",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R610",
+   "val": "4.7k 1W",
+   "lcsc": "C33178",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "R710",
+   "val": "6.8k 1W",
+   "lcsc": "C26073",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "Q110",
+   "val": "FQD2N60CTM",
+   "lcsc": "C5386",
+   "fp": "TO-252-2",
+   "asm": true
+  },
+  {
+   "ref": "Q210",
+   "val": "MMBT3904",
+   "lcsc": "C20526",
+   "fp": "SOT-23",
+   "asm": true
+  },
+  {
+   "ref": "R510",
+   "val": "68R",
+   "lcsc": "C17802",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R410",
+   "val": "1k",
+   "lcsc": "C17513",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R310",
+   "val": "100k",
+   "lcsc": "C149504",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R210",
+   "val": "4.7k",
+   "lcsc": "C17673",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "C310",
+   "val": "100nF",
+   "lcsc": "C49678",
+   "fp": "C_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "U110",
+   "val": "TLP250H(TP1,F)",
+   "lcsc": "C3002258",
+   "fp": "SMDIP-8_W9.53mm",
+   "asm": true
+  },
+  {
+   "ref": "R110",
+   "val": "150R",
+   "lcsc": "C17471",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R611",
+   "val": "1k 1W",
+   "lcsc": "C31885",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "R711",
+   "val": "1k 1W",
+   "lcsc": "C31885",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "Q111",
+   "val": "FQD2N60CTM",
+   "lcsc": "C5386",
+   "fp": "TO-252-2",
+   "asm": true
+  },
+  {
+   "ref": "Q211",
+   "val": "MMBT3904",
+   "lcsc": "C20526",
+   "fp": "SOT-23",
+   "asm": true
+  },
+  {
+   "ref": "R511",
+   "val": "68R",
+   "lcsc": "C17802",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R411",
+   "val": "1k",
+   "lcsc": "C17513",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R311",
+   "val": "100k",
+   "lcsc": "C149504",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R211",
+   "val": "4.7k",
+   "lcsc": "C17673",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "C311",
+   "val": "100nF",
+   "lcsc": "C49678",
+   "fp": "C_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "U111",
+   "val": "TLP250H(TP1,F)",
+   "lcsc": "C3002258",
+   "fp": "SMDIP-8_W9.53mm",
+   "asm": true
+  },
+  {
+   "ref": "R111",
+   "val": "150R",
+   "lcsc": "C17471",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R612",
+   "val": "4.7k 1W",
+   "lcsc": "C33178",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "R712",
+   "val": "6.8k 1W",
+   "lcsc": "C26073",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "Q112",
+   "val": "FQD2N60CTM",
+   "lcsc": "C5386",
+   "fp": "TO-252-2",
+   "asm": true
+  },
+  {
+   "ref": "Q212",
+   "val": "MMBT3904",
+   "lcsc": "C20526",
+   "fp": "SOT-23",
+   "asm": true
+  },
+  {
+   "ref": "R512",
+   "val": "68R",
+   "lcsc": "C17802",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R412",
+   "val": "1k",
+   "lcsc": "C17513",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R312",
+   "val": "100k",
+   "lcsc": "C149504",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R212",
+   "val": "4.7k",
+   "lcsc": "C17673",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "C312",
+   "val": "100nF",
+   "lcsc": "C49678",
+   "fp": "C_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "U112",
+   "val": "TLP250H(TP1,F)",
+   "lcsc": "C3002258",
+   "fp": "SMDIP-8_W9.53mm",
+   "asm": true
+  },
+  {
+   "ref": "R112",
+   "val": "150R",
+   "lcsc": "C17471",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R613",
+   "val": "6.8k 1W",
+   "lcsc": "C26073",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "R713",
+   "val": "6.8k 1W",
+   "lcsc": "C26073",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "Q113",
+   "val": "FQD2N60CTM",
+   "lcsc": "C5386",
+   "fp": "TO-252-2",
+   "asm": true
+  },
+  {
+   "ref": "Q213",
+   "val": "MMBT3904",
+   "lcsc": "C20526",
+   "fp": "SOT-23",
+   "asm": true
+  },
+  {
+   "ref": "R513",
+   "val": "68R",
+   "lcsc": "C17802",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R413",
+   "val": "1k",
+   "lcsc": "C17513",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R313",
+   "val": "100k",
+   "lcsc": "C149504",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R213",
+   "val": "4.7k",
+   "lcsc": "C17673",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "C313",
+   "val": "100nF",
+   "lcsc": "C49678",
+   "fp": "C_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "U113",
+   "val": "TLP250H(TP1,F)",
+   "lcsc": "C3002258",
+   "fp": "SMDIP-8_W9.53mm",
+   "asm": true
+  },
+  {
+   "ref": "R113",
+   "val": "150R",
+   "lcsc": "C17471",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R614",
+   "val": "6.8k 1W",
+   "lcsc": "C26073",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "R714",
+   "val": "10k 1W",
+   "lcsc": "C25718",
+   "fp": "R_2512_6332Metric",
+   "asm": true
+  },
+  {
+   "ref": "Q114",
+   "val": "FQD2N60CTM",
+   "lcsc": "C5386",
+   "fp": "TO-252-2",
+   "asm": true
+  },
+  {
+   "ref": "Q214",
+   "val": "MMBT3904",
+   "lcsc": "C20526",
+   "fp": "SOT-23",
+   "asm": true
+  },
+  {
+   "ref": "R514",
+   "val": "68R",
+   "lcsc": "C17802",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R414",
+   "val": "1k",
+   "lcsc": "C17513",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R314",
+   "val": "100k",
+   "lcsc": "C149504",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "R214",
+   "val": "4.7k",
+   "lcsc": "C17673",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "C314",
+   "val": "100nF",
+   "lcsc": "C49678",
+   "fp": "C_0805_2012Metric",
+   "asm": true
+  },
+  {
+   "ref": "U114",
+   "val": "TLP250H(TP1,F)",
+   "lcsc": "C3002258",
+   "fp": "SMDIP-8_W9.53mm",
+   "asm": true
+  },
+  {
+   "ref": "R114",
+   "val": "150R",
+   "lcsc": "C17471",
+   "fp": "R_0805_2012Metric",
+   "asm": true
+  }
+ ],
+ "slots": [
+  [
+   44.0,
+   70.6,
+   125.0,
+   72.4
+  ],
+  [
+   44.0,
+   114.1,
+   125.0,
+   115.9
+  ],
+  [
+   39.1,
+   79.0,
+   40.9,
+   103.0
+  ]
+ ],
+ "BW": 138.0,
+ "BH": 186.5,
+ "YBAR": 71.5,
+ "YT": 71.5,
+ "YB": 115.0,
+ "XB": 40.0
+}

@@ -1,0 +1,6 @@
+firmware/AfficheLED/secrets.h
+*.ino.bin
+build/
+__pycache__/
+*.kicad_prl
+.DS_Store
