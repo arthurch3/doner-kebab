@@ -4,7 +4,7 @@
   Carte    : ESP32 DevKit (ESP32-WROOM-32). Arduino IDE 2 + cœur "esp32 by Espressif" 2.x ou 3.x.
   Fichiers : AfficheLED.ino  programme principal (rien à modifier en temps normal)
              effets.h        LES ANIMATIONS : c'est ici qu'on en ajoute ou qu'on les modifie
-             perso.h         animations personnalisées (page des réglages) et mode boucle
+             scenes.h        les animations de l'enseigne, décrites en tableau
              config.h        matériel (broches, noms des zones, chaleur)
              secrets.h       Wi-Fi et mot de passe des mises à jour
              page.h          page web
@@ -29,7 +29,6 @@
 #include "config.h"
 #include "secrets.h"
 #include "effets.h"
-#include "perso.h"
 #include "page.h"
 
 // ------------------------------------------------------------------ réglages mémorisés
@@ -109,8 +108,7 @@ void chargerReglages() {
   size_t n = prefs.getBytes("r", &R, sizeof(R));
   prefs.end();
   if (n != sizeof(R) || R.version != REGLAGES_VERSION) reglagesParDefaut();
-  chargerPerso();
-  if (!effetValide(R.demarrage)) R.demarrage = 0;
+  if (R.demarrage >= NB_EFFETS) R.demarrage = 0;
   R.vitesse = constrain(R.vitesse, 1, 100);
   if (R.limiteW > 20) R.limiteW = 20;
 }
@@ -121,14 +119,7 @@ void sauverReglages() {
 }
 void modifie() { aSauver = true; tModif = millis(); }     // écriture différée (ménage la flash)
 
-void lancerEffet(uint8_t e) { effet = effetValide(e) ? e : 0; t0Effet = millis(); }
-uint8_t effetSuivant(uint8_t e) {
-  for (uint8_t i = 1; i <= NB_EFFETS + NB_PERSO; i++) {
-    uint8_t s = (e + i) % (NB_EFFETS + NB_PERSO);
-    if (effetValide(s)) return s;
-  }
-  return 0;
-}
+void lancerEffet(uint8_t e) { effet = e < NB_EFFETS ? e : 0; t0Effet = millis(); }
 
 // ------------------------------------------------------------------ moteur d'animation
 void majSorties() {
@@ -153,7 +144,7 @@ void majSorties() {
     float cible = 0;
     if (R.zoneOn[i] && ZONE_UTILISEE[i]) {
       c.rang = rang++;
-      float e = borne01(evalEffet(effet, i, c));                         // 1. animation
+      float e = borne01(EFFETS[effet].f(i, c));                         // 1. animation
       if (soloActif) e = (i == solo) ? 1.0f : 0.0f;                     //    (ou test d'une zone seule)
       float w = (e < 0.0005f) ? 0.0f                                    // 2. pondération de la zone
               : (R.zMin[i] + (R.zMax[i] - R.zMin[i]) * e) / 255.0f;
@@ -182,7 +173,7 @@ void gererBouton() {
     if (e == LOW) { tAppui = ms; longFait = false; }
     else if (!longFait) power = !power;
   }
-  if (etatPrec == LOW && !longFait && ms - tAppui > 800) { longFait = true; power = true; lancerEffet(effetSuivant(effet)); }
+  if (etatPrec == LOW && !longFait && ms - tAppui > 800) { longFait = true; power = true; lancerEffet((effet + 1) % NB_EFFETS); }
 }
 
 // ------------------------------------------------------------------ programmation horaire
@@ -243,7 +234,7 @@ void apiSet() {
     else if (k == "effet")     { lancerEffet(n); power = true; }
     else if (k == "vitesse")   { R.vitesse = constrain(n, 1, 100); modifie(); }
     else if (k == "param")     { R.param = constrain(n, 0, 255); modifie(); }
-    else if (k == "demarrage") { if (effetValide(n)) { R.demarrage = n; modifie(); } }
+    else if (k == "demarrage") { if (n >= 0 && n < NB_EFFETS) { R.demarrage = n; modifie(); } }
     else if (k == "lim")       { R.limiteW = constrain(n, 0, 20); modifie(); }
     else if (k == "prog")      { R.prog = n; modifie(); }
     else if (k == "on")        { R.onMin = lireHeure(v); modifie(); }
@@ -267,98 +258,14 @@ void apiSet() {
   server.send(200, "application/json", etatJson());
 }
 
-void apiEffets() {         // liste : id, nom, réglage, animation, cycle (ms), durée en boucle, perso
+void apiEffets() {         // liste : id, nom, réglage, animation
   String j = "[";
-  for (uint8_t e = 0; e < NB_EFFETS + NB_PERSO; e++) {
-    if (!effetValide(e)) continue;
-    bool perso = e >= NB_EFFETS;
-    if (j.length() > 1) j += ',';
-    j += "{\"id\":" + String(e) + ",\"n\":" + jsonTexte(nomEffet(e)) +
-         ",\"r\":" + jsonTexte(!perso && EFFETS[e].reglage ? EFFETS[e].reglage : "") +
-         ",\"a\":" + ((perso || EFFETS[e].animation) ? 1 : 0) + ",\"c\":" + String((uint32_t)cycleEffet(e)) +
-         ",\"b\":" + String(boucleEffet(e)) + ",\"p\":" + (perso ? 1 : 0) + ",\"s\":" + String(perso ? e - NB_EFFETS : -1) + "}";
+  for (uint8_t e = 0; e < NB_EFFETS; e++) {
+    if (e) j += ',';
+    j += "{\"id\":" + String(e) + ",\"n\":" + jsonTexte(EFFETS[e].nom) +
+         ",\"r\":" + jsonTexte(EFFETS[e].reglage ? EFFETS[e].reglage : "") + ",\"a\":" + (EFFETS[e].animation ? 1 : 0) + "}";
   }
   server.send(200, "application/json", j + "]");
-}
-
-// ------------------------------------------------------------------ animations personnalisées
-bool autorise() {
-  if (server.authenticate("admin", OTA_PASS)) return true;
-  server.requestAuthentication();
-  return false;
-}
-uint32_t lireBoucle(const String& v) {             // "0" = exclue, "1" = un cycle, sinon ms
-  long b = v.toInt();
-  return b <= 0 ? BOUCLE_EXCLUE : (b == 1 ? BOUCLE_UN_CYCLE : (uint32_t)constrain(b, 500, 3600000L));
-}
-void apiPersoLire() {                              // GET /api/perso?s=2
-  int k = server.arg("s").toInt();
-  if (k < 0 || k >= NB_PERSO || !P[k].nb) return server.send(404, "text/plain", "absent");
-  const AnimPerso& p = P[k];
-  String j = "{\"s\":" + String(k) + ",\"id\":" + String(NB_EFFETS + k) + ",\"n\":" + jsonTexte(p.nom) +
-             ",\"c\":" + String(p.cycle) + ",\"b\":" + String(p.boucle) + ",\"a\":[";
-  for (uint8_t i = 0; i < p.nb; i++) {
-    if (i) j += ',';
-    j += "[" + String(p.a[i].zones) + "," + p.a[i].niveau + "," + p.a[i].fondu + "," + p.a[i].attente + "]";
-  }
-  server.send(200, "application/json", j + "]}");
-}
-void apiPersoEcrire() {                            // POST : s (-1 = nouvelle), n, c, b, a="zones,niv,fondu,att;…" ou del=1
-  if (!autorise()) return;
-  int k = server.hasArg("s") ? server.arg("s").toInt() : -1;
-  if (k >= NB_PERSO) return server.send(400, "text/plain", "emplacement invalide");
-  if (server.hasArg("del")) {
-    if (k < 0) return server.send(400, "text/plain", "emplacement invalide");
-    persoVide(P[k]);
-    sauverPerso(k);
-    if (effet == NB_EFFETS + k) lancerEffet(0);
-    if (R.demarrage == NB_EFFETS + k) { R.demarrage = 0; modifie(); }
-    return server.send(200, "application/json", "{\"ok\":1}");
-  }
-  if (k < 0) for (uint8_t i = 0; i < NB_PERSO && k < 0; i++) if (!P[i].nb) k = i;
-  if (k < 0) return server.send(400, "text/plain", "Plus de place : supprimez une animation personnalisée");
-  AnimPerso p;
-  persoVide(p);
-  String a = server.arg("a");
-  int pos = 0;
-  while (pos < (int)a.length() && p.nb < NB_ACTIONS) {
-    int fin = a.indexOf(';', pos);
-    if (fin < 0) fin = a.length();
-    long v[4] = {0, 0, 0, 0};
-    int q = pos;
-    for (uint8_t c = 0; c < 4 && q <= fin; c++) {
-      int virgule = a.indexOf(',', q);
-      if (virgule < 0 || virgule > fin) virgule = fin;
-      v[c] = a.substring(q, virgule).toInt();
-      q = virgule + 1;
-    }
-    Action& x = p.a[p.nb];
-    x.zones = (uint16_t)(v[0] & 0x3FFF);
-    x.niveau = constrain(v[1], 0, 100);
-    x.fondu = constrain(v[2], 0, 65000);
-    x.attente = constrain(v[3], 0, 65000);
-    if (x.zones) p.nb++;
-    pos = fin + 1;
-  }
-  if (!p.nb) return server.send(400, "text/plain", "Ajoutez au moins une action avec une zone");
-  String nom = server.arg("n");
-  nom.trim();
-  if (!nom.length()) nom = "Animation perso " + String(k + 1);
-  strlcpy(p.nom, nom.c_str(), sizeof(p.nom));
-  p.cycle = constrain(server.arg("c").toInt(), 0L, 3600000L);
-  p.boucle = server.hasArg("b") ? lireBoucle(server.arg("b")) : BOUCLE_UN_CYCLE;
-  P[k] = p;
-  sauverPerso(k);
-  if (server.hasArg("lancer") || effet == NB_EFFETS + k) { lancerEffet(NB_EFFETS + k); power = true; }
-  server.send(200, "application/json", "{\"ok\":1,\"s\":" + String(k) + ",\"id\":" + String(NB_EFFETS + k) + "}");
-}
-void apiBoucle() {                                 // POST /api/boucle?id=2&b=12000 (animations intégrées)
-  if (!autorise()) return;
-  int e = server.arg("id").toInt();
-  if (e <= 0 || e >= NB_EFFETS || !EFFETS[e].animation) return server.send(400, "text/plain", "animation invalide");
-  boucleStd[e] = lireBoucle(server.arg("b"));
-  sauverPerso(-1);
-  server.send(200, "application/json", "{\"ok\":1}");
 }
 
 // page des réglages (protégée par mot de passe : utilisateur admin + OTA_PASS)
@@ -392,9 +299,6 @@ void demarrerServeur() {
   server.on("/api/etat", []() { server.send(200, "application/json", etatJson()); });
   server.on("/api/effets", apiEffets);
   server.on("/api/set", apiSet);
-  server.on("/api/perso", HTTP_GET, apiPersoLire);
-  server.on("/api/perso", HTTP_POST, apiPersoEcrire);
-  server.on("/api/boucle", HTTP_POST, apiBoucle);
   server.on("/reglages", pageReglages);
   server.on("/style.css", []() { server.sendHeader("Cache-Control", "max-age=3600"); server.send_P(200, "text/css", CSS_COMMUN); });
   server.on("/update", HTTP_GET, pageReglages);
@@ -446,7 +350,7 @@ void setup() {
   pinMode(BTN_PIN, INPUT_PULLUP);
   chargerReglages();
   lancerEffet(R.demarrage);
-  Serial.printf("\nAffiche LED v%s - animation de démarrage : %s\n", VERSION_PROGRAMME, nomEffet(effet));
+  Serial.printf("\nAffiche LED v%s - animation de démarrage : %s\n", VERSION_PROGRAMME, EFFETS[effet].nom);
 
   WiFi.mode(WIFI_STA);
   WiFi.setHostname(HOSTNAME);

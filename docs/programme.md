@@ -1,4 +1,4 @@
-# Programme de l'ESP32 (v5.4)
+# Programme de l'ESP32 (v5.6)
 
 ## Ce que fait le programme
 
@@ -28,26 +28,28 @@ animation (0 → 1)  →  pondération de la zone (min … max)  →  × luminos
 
 | Animation | Déroulement (un cycle) |
 |---|---|
-| **Toutes en boucle** | animations intégrées 1 → 4, puis les animations personnalisées (dont la 5), chacune jouée une fois, avec un fondu enchaîné entre chacune |
-| **1 : broche + allumages** (≈ 13 s) | La broche tourne de plus en plus vite avec le contour de la broche et les décos (8 s), puis la broche s'éteint. Allumages rapides successifs : plaques, cadre bleu, contour, DONER + KEBAB. Tout reste allumé 2,5 s, puis s'éteint doucement. |
-| **2 : DONER / KEBAB** (12 s) | DONER et KEBAB en alternance (3 s chacun, deux fois), avec fondus. La broche tourne lentement (1 tour en 6 s), le reste est allumé. |
-| **3 : d'origine** (12 s) | Broche du kebab à tour de rôle, contour qui scintille (circuits 1, 2, 3 en alternance), tout le reste allumé. |
-| **4 : cadre / plaques** (12 s) | Cadre bleu et plaques chauffantes clignotent en alternance. La broche tourne ; DONER, KEBAB, contour, contour de la broche et décos sont allumés. |
-| **5 : allumages en cascade** (≈ 8,7 s) | Animation personnalisée fournie en exemple, modifiable dans la page des réglages : contour de la broche + décos, puis DONER, cadre bleu, plaques, Kebab 1 → 4 ; plaques et broche éteintes, puis cadre ; KEBAB ; plaques + cadre ; broche entière ; tout reste allumé puis s'éteint. |
+| **Toutes en boucle** | animations 1 → 4, chacune jouée une fois, avec un court fondu enchaîné |
+| **1** (4,3 s) | Broche qui tourne de plus en plus vite avec son contour et les décos (2 s) ; flashs : plaques, cadre, contours, DONER, KEBAB ; tout allumé ≈ 1 s. |
+| **2** (5 s) | En même temps : vague sur les contours, broche qui tourne avec son contour et les décos, alternance DONER / KEBAB / cadre / plaques. |
+| **3** (6 s) | DONER + KEBAB clignotent de plus en plus lentement puis restent allumés ; puis contour de la broche, broche qui tourne, plaques, cadre, contours s'allument tour à tour. |
+| **4** (5 s) | Contours en alternance ; flashs contours, cadre, plaques, contour broche, broche ; broche + contour allumés, DONER + KEBAB ; contours en alternance. |
+
+Le détail est dans le tableau partagé « Animations de l'enseigne » ; `tableau_vers_scenes.py` le convertit en code pour `scenes.h`.
 
 Quelques définitions :
 - **Broche qui tourne** : fondus rapides sur les parties Kebab 1 → 4, qui se chevauchent.
 - **Contour** : les 3 circuits bleus du contour.
 - Le **contour de la broche** est toujours associé aux décorations.
 
-Les durées sont des constantes en haut de chaque animation, dans `effets.h` : `A1_ACCEL`, `A2_TOUR`… On peut les modifier facilement.
+Les durées se règlent dans le tableau de `scenes.h`.
 
 ## Les fichiers
 
 | Fichier | Rôle |
 |---|---|
 | `AfficheLED.ino` | programme principal : Wi-Fi, pages web, moteur d'animation |
-| `effets.h` | **les animations et les effets** : c'est ici qu'on en ajoute ou qu'on en modifie |
+| `scenes.h` | **les animations de l'enseigne**, en tableau |
+| `effets.h` | les effets généraux (fixe, chenillard…) |
 | `config.h` | broches de la carte, groupes de zones (câblage), noms, chaleur de chaque canal |
 | `page.h` | pages web |
 | `secrets.h` | Wi-Fi et mots de passe : **à créer** à partir de `secrets.example.h`. Ce fichier n'est pas dans git. |
@@ -72,7 +74,7 @@ arduino-cli compile --fqbn "esp32:esp32:esp32:PartitionScheme=min_spiffs" --outp
 
 ## Ajouter une animation
 
-Le mode d'emploi est en haut de `effets.h`. Une animation est une fonction qui renvoie, pour une zone et un instant donnés, un niveau entre 0 et 1. Pour l'ajouter, une ligne dans `EFFETS[]` suffit ; mettez le dernier champ à `true` pour la ranger dans la section « Animations ». Pour l'inclure dans la boucle de démarrage, ajoutez-la aussi dans `ENCHAINEMENT[]`.
+Le mode d'emploi est en haut de `effets.h`. Une animation est une fonction qui renvoie, pour une zone et un instant donnés, un niveau entre 0 et 1. Pour l'ajouter, une ligne dans `EFFETS[]` suffit ; mettez le dernier champ à `true` pour la ranger dans la section « Animations ». Les animations de l'enseigne, elles, se décrivent dans `scenes.h` et entrent toutes dans la boucle.
 
 ## API
 
@@ -89,11 +91,6 @@ Le mode d'emploi est en haut de `effets.h`. Une animation est une fonction qui r
 | `/api/set?solo=4` | allume Z5 seule pendant 20 s |
 | `/api/set?vitesse=75` | vitesse ×2 (50 = vitesse normale) |
 
-## Animations personnalisées (page des réglages)
+## Décrire une animation
 
-- Chaque animation est une suite d'**actions** : zones choisies (boutons, raccourcis Broche / Contours / Tout), **Allumer** à un niveau (%) ou **Éteindre**, **fondu** en secondes (0 = immédiat), **attente** avant l'action suivante (0 = en même temps).
-- La séquence recommence à chaque **cycle**, tout éteint au départ. Cycle vide = durée de la séquence.
-- **En boucle** : temps de jeu dans le mode « Toutes les animations en boucle » (vide = un cycle, 0 = exclue).
-- Jusqu'à 8 animations de 40 actions. Elles sont gardées dans l'ESP32 et ne sont pas effacées par les mises à jour du programme.
-- La carte « Mode boucle » règle aussi la durée (ou l'exclusion) des animations intégrées 1 à 4.
-- Enregistrer demande l'identifiant **admin** et le mot de passe de mise à jour.
+Les animations sont décrites dans `scenes.h` sous forme de tableau : une ligne par étape, avec les zones, l'effet (ON, OFF, ON_OFF, VAGUE, SCINTILLEMENT, ALTERNANCE, CLIGNOTEMENT), le début, la durée, les fondus d'entrée et de sortie, et la vitesse. Ces colonnes sont celles du tableau partagé « Animations de l'enseigne ».
